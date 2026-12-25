@@ -20,6 +20,14 @@ const { base, opensWithName = false, ...head } = Astro.props;
 <html lang="en">
   <head>
     <BaseHead {...head} themeColor={{ light: '#f0f3f4', dark: '#171d20' }} />
+    {/* In the page itself, because Chrome can look for this rule before a style sheet has been applied. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <link rel="preload" href={literata} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
