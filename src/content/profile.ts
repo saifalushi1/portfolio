@@ -6,7 +6,7 @@ export const profile: Profile = {
   employer: 'Pampered Chef',
   location: 'Chicago',
   intro:
-    'I build the cart, checkout, subscription and product systems at Pampered Chef, and real-time browser apps in my own time.',
+    'At Pampered Chef I build the cart, checkout, subscription and product systems, and cut API response times by more than 53%. In my own time I build real-time browser apps.',
   description:
     'Saif Alushi is a full-stack software engineer in Chicago. He works on cart, checkout and subscriptions at Pampered Chef, and builds real-time browser apps with TypeScript, WebSockets and WebRTC.',
   about: [
@@ -31,7 +31,7 @@ export const employers: Employer[] = [
         points: [
           'Promoted for contributions and leadership. I continue to own full-stack work on the cart, checkout, subscription and product systems.',
           'Designed and deployed a machine learning model that recommends products, so that customers discover more of the range.',
-          'Cut bugs found before production by 27% with a better QA workflow and wider test coverage.',
+          'Reduced pre-production bugs by 27% by improving the QA workflow and test coverage.',
           'Mentored two junior engineers through onboarding, code review and best practices.',
         ],
       },
