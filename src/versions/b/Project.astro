@@ -1,7 +1,7 @@
 ---
 import type { Project } from '../../content/index.ts';
 import { caseStudyPath, type Base } from '../../shared/routes.ts';
-import Shot from '../../shared/Shot.astro';
+import Screenshot from './Screenshot.astro';
 
 interface Props {
   base: Base;
@@ -40,13 +40,7 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
   </div>
   <figure class="picture">
     {!open && <div class="ground" style={moves('ground')} />}
-    <Shot
-      name={`${slug}-${cover.view}`}
-      alt={cover.alt}
-      sizes="(min-width: 64rem) min(56vw, 80rem), 94vw"
-      priority={priority}
-      style={moves('shot')}
-    />
+    <Screenshot name={`${slug}-${cover.view}`} alt={cover.alt} priority={priority} transitionName={`shot-${slug}`} />
     <figcaption>{cover.caption}</figcaption>
   </figure>
 </article>
@@ -78,8 +72,6 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
 
   .picture :global(img) {
     position: relative;
-    width: 100%;
-    max-width: 80rem;
   }
 
   figcaption {

@@ -1,0 +1,59 @@
+---
+import Shot from '../../shared/Shot.astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  priority?: boolean;
+  /** Joins the picture on two pages into one movement. */
+  transitionName?: string;
+}
+
+/**
+ * A whole desktop screen cannot be read at the width of a phone. These pictures are cut to a square there,
+ * around the point given in percent from the left. A picture whose caption speaks of its edges is not listed.
+ */
+const phoneFocus: Record<string, number> = {
+  'house-rules-table': 35,
+  'house-rules-pool': 15,
+  'cut-to-us-watchlist': 50,
+  'cut-to-us-review': 50,
+  'cut-to-us-wheel': 50,
+  'cue-us-in-room': 20,
+  'cue-us-in-start': 0,
+  'hollow-elm-main': 50,
+};
+
+const { name, alt, priority, transitionName } = Astro.props;
+const focus = phoneFocus[name];
+const style = [
+  transitionName && `view-transition-name: ${transitionName}`,
+  focus !== undefined && `--phone-focus: ${focus}%`,
+]
+  .filter(Boolean)
+  .join('; ');
+---
+
+<Shot
+  name={name}
+  alt={alt}
+  sizes={`(min-width: 64rem) min(56vw, 80rem), (min-width: 44rem) 94vw, ${focus === undefined ? 90 : 144}vw`}
+  priority={priority}
+  data-screenshot={focus === undefined ? 'whole' : 'cut'}
+  style={style || undefined}
+/>
+
+<style is:global>
+  [data-screenshot] {
+    width: 100%;
+    max-width: 80rem;
+  }
+
+  @media (max-width: 43.99rem) {
+    [data-screenshot='cut'] {
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: var(--phone-focus) 50%;
+    }
+  }
+</style>

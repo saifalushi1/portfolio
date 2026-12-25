@@ -4,12 +4,12 @@ import { profile, projects } from '../../content/index.ts';
 import type { CaseStudyProps } from '../../shared/contract.ts';
 import Rich from '../../shared/Rich.astro';
 import { caseStudyPath } from '../../shared/routes.ts';
-import Shot from '../../shared/Shot.astro';
 import { projectStructuredData } from '../../shared/structured-data.ts';
 import { codeTheme } from './code-theme.ts';
 import Contact from './Contact.astro';
 import Layout from './Layout.astro';
 import Project from './Project.astro';
+import Screenshot from './Screenshot.astro';
 
 type Props = CaseStudyProps;
 
@@ -66,11 +66,7 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
               case 'shot':
                 return (
                   <figure class="shot" data-project={slug}>
-                    <Shot
-                      name={`${slug}-${block.shot.view}`}
-                      alt={block.shot.alt}
-                      sizes="(min-width: 64rem) min(56vw, 80rem), 94vw"
-                    />
+                    <Screenshot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} />
                     <figcaption><Rich text={block.shot.caption} /></figcaption>
                   </figure>
                 );
@@ -179,11 +175,6 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
     padding: var(--margin);
     background: var(--field);
     color: var(--on-field);
-  }
-
-  .shot :global(img) {
-    width: 100%;
-    max-width: 80rem;
   }
 
   .shot figcaption {
