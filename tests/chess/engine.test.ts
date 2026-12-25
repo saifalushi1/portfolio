@@ -167,3 +167,30 @@ test('games against itself stay legal and agree with chess.js on every move list
     }
   }
 });
+
+test('a move that only might be as good as the best one is never chosen', () => {
+  // Moves that fail the quick look come back with a bound that often equals the best score.
+  const positions = [
+    DEFAULT_POSITION,
+    'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3',
+    'r2q1rk1/pp2bppp/2n1bn2/2pp4/3P4/2N1PN2/PPQ1BPPP/R1B2RK1 w - - 0 10',
+  ];
+  const limits = { depth: 4, milliseconds: 60_000, margin: 0 };
+  for (const fen of positions) {
+    for (let seed = 1; seed <= 12; seed++) {
+      let state = seed;
+      const random = () => (state = (state * 48271) % 2147483647) / 2147483647;
+      // Ten moves there and back, so that the freedom of the opening is over.
+      const moves = fen === DEFAULT_POSITION ? ['g1f3', 'g8f6', 'f3g1', 'f6g8', 'b1c3', 'b8c6', 'c3b1', 'c6b8'] : [];
+      const played = findMove({ fen, moves, limits }, random)!;
+      const answer = findMove(
+        { fen, moves: [...moves, played.move], limits: { ...limits, depth: 3 } },
+        random,
+      )!;
+      assert.ok(
+        -answer.score > played.score - 60,
+        `${played.move} was scored ${played.score} but is worth ${-answer.score} in ${fen}`,
+      );
+    }
+  }
+});

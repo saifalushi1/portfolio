@@ -74,8 +74,8 @@ class Search {
   }
 
   /**
-   * Scores the legal moves, best first. Scores within `margin` of the best are exact; the others are
-   * only known to be worse.
+   * Scores the legal moves, best first. The best score and those less than `margin` below it are
+   * exact. Any other is only a limit that the move does not exceed.
    */
   root(moves: PackedMove[], depth: number, margin: number): ScoredMove[] {
     const { position } = this;
@@ -274,6 +274,12 @@ const playUci = (position: Position, uci: string) => {
   position.play(move);
 };
 
+const positionAfter = (fen: string, moves: string[]) => {
+  const position = new Position(fen);
+  for (const move of moves) playUci(position, move);
+  return position;
+};
+
 function mostProgress(position: Position, choices: ScoredMove[]): ScoredMove {
   const progress = ({ move, score }: ScoredMove) => {
     position.play(move);
@@ -291,8 +297,7 @@ export function findMove(
   { fen, moves, limits }: SearchRequest,
   random: () => number = Math.random,
 ): SearchResult | undefined {
-  const position = new Position(fen);
-  for (const move of moves) playUci(position, move);
+  const position = positionAfter(fen, moves);
   const legal = legalMoves(position);
   if (legal.length === 0) return undefined;
 
@@ -320,10 +325,14 @@ export function findMove(
   }
 
   const best = scored[0]!;
-  const choices = isMateScore(best.score) ? [best] : scored.filter(({ score }) => score >= best.score - margin);
+  // A move that scores just at the edge may be far worse: see `root`.
+  const choices = isMateScore(best.score)
+    ? [best]
+    : scored.filter((choice) => choice === best || choice.score > best.score - margin);
   const { move, score } =
     best.score > WINNING && !slip
-      ? mostProgress(position, choices)
+      ? // A search that ran out of time leaves its position in the middle of a line.
+        mostProgress(positionAfter(fen, moves), choices)
       : choices[Math.floor(random() * choices.length)]!;
   return { move: toUci(move), score, depth, nodes: search.nodes };
 }
