@@ -33,15 +33,16 @@ const heads: Partial<Record<PieceSymbol, string>> = {
   ]),
   q:
     silhouette(queenHead) +
+    // In the same direction as the silhouette, or the overlap would become a hole.
     toPath([
-      [-0.17, 1.12],
-      [-0.27, 1.32],
-      [-0.15, 1.24],
-      [-0.09, 1.36],
-      [0.09, 1.36],
-      [0.15, 1.24],
-      [0.27, 1.32],
       [0.17, 1.12],
+      [0.27, 1.32],
+      [0.15, 1.24],
+      [0.09, 1.36],
+      [-0.09, 1.36],
+      [-0.15, 1.24],
+      [-0.27, 1.32],
+      [-0.17, 1.12],
     ]),
 };
 
