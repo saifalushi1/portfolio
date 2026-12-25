@@ -37,6 +37,11 @@ import { sizes } from './sizes.ts';
     padding-block: 2.5rem 3rem;
   }
 
+  /* Corners are square everywhere in this design. */
+  section :global(.chess :is(button, input:not([type='radio']))) {
+    border-radius: 0;
+  }
+
   .panel {
     max-width: 34rem;
     margin-inline: auto;
