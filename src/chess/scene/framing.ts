@@ -1,9 +1,9 @@
 import { type PerspectiveCamera, Vector2, Vector3 } from 'three';
 import { BOARD_HEIGHT, FRAME_HALF } from './board.ts';
+import { TRAY_REACH } from './tray.ts';
 
-/** Room beside the board for taken pieces, from this width to height ratio on. */
+/** From this ratio of width to height on, there is room for the trays beside the board. */
 export const WIDE = 1.3;
-export const TRAY_WIDTH = 1.5;
 
 const MARGIN = 0.012;
 const DISTANCE_RANGE: [number, number] = [8, 110];
@@ -11,10 +11,10 @@ const DISTANCE_RANGE: [number, number] = [8, 110];
 /** The points that have to be in the picture: the frame, and the tops of the pieces in the back row. */
 const outline = (wide: boolean): Vector3[] => {
   const edge = FRAME_HALF + 0.05;
-  const side = wide ? edge + TRAY_WIDTH : edge;
+  const side = wide ? FRAME_HALF + TRAY_REACH : edge;
   return [-1, 1].flatMap((x) => [
-    new Vector3(x * side, -BOARD_HEIGHT, wide ? 3.9 : edge),
-    new Vector3(x * side, -BOARD_HEIGHT, wide ? -3.9 : -edge),
+    new Vector3(x * side, -BOARD_HEIGHT, edge),
+    new Vector3(x * side, -BOARD_HEIGHT, -edge),
     new Vector3(x * edge, -BOARD_HEIGHT, edge),
     new Vector3(x * edge, 0, -edge),
     new Vector3(x * 3.8, 0.95, -3.5),

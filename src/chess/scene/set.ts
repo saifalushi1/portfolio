@@ -18,7 +18,7 @@ import { pieceWood, timbers } from './wood.ts';
 /** Radius of the foot and height, for shadows and for telling which piece the pointer is on. */
 export const pieceSizes: Record<PieceSymbol, { radius: number; height: number }> = {
   p: { radius: 0.285, height: 0.81 },
-  n: { radius: 0.335, height: 1.15 },
+  n: { radius: 0.335, height: 1.17 },
   b: { radius: 0.315, height: 1.16 },
   r: { radius: 0.335, height: 0.93 },
   q: { radius: 0.355, height: 1.4 },

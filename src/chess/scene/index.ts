@@ -11,12 +11,13 @@ import {
 } from '../board-view.ts';
 import type { ChessSize, ChessTheme } from '../contract.ts';
 import { listenToPointer } from '../pointer.ts';
-import { BOARD_HALF, BOARD_HEIGHT, Board, FRAME_HALF } from './board.ts';
+import { BOARD_HALF, Board, FRAME_HALF } from './board.ts';
 import { WIDE, frameBoard } from './framing.ts';
 import { Motions, ease, rise } from './motion.ts';
 import { PieceShadows } from './occlusion.ts';
 import { ChessSet, pieceSizes, shapePieces } from './set.ts';
 import { Stage } from './stage.ts';
+import { Trays } from './tray.ts';
 
 const FIELD_OF_VIEW = 18;
 const elevations: Record<ChessSize, number> = { compact: 1.06, large: 0.98 };
@@ -44,9 +45,16 @@ export interface SceneOptions {
 
 /** Shapes the pieces, builds the scene in `host` and resolves when the first picture can be drawn. */
 export async function createScene(host: HTMLElement, options: SceneOptions, signal: AbortSignal): Promise<BoardView> {
+  // First, because it fails straight away in a browser without WebGL.
+  const stage = new Stage();
   const small = matchMedia('(pointer: coarse)').matches;
-  const meshes = await shapePieces(small ? { segments: 44, cell: 0.016 } : { segments: 64, cell: 0.012 }, signal);
-  const scene = new SceneView(host, new Stage(), new ChessSet(meshes), options);
+  const meshes = await shapePieces(small ? { segments: 44, cell: 0.016 } : { segments: 64, cell: 0.012 }, signal).catch(
+    (error: unknown) => {
+      stage.dispose();
+      throw error;
+    },
+  );
+  const scene = new SceneView(host, stage, new ChessSet(meshes), options);
   try {
     await scene.prepare();
     signal.throwIfAborted();
@@ -60,6 +68,7 @@ export async function createScene(host: HTMLElement, options: SceneOptions, sign
 class SceneView implements BoardView {
   private readonly shadows = new PieceShadows();
   private readonly board: Board;
+  private readonly trays = new Trays(this.shadows);
   private readonly camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 4, 130);
   private readonly motions = new Motions();
   private readonly standing = new Map<Square, Actor>();
@@ -79,6 +88,8 @@ class SceneView implements BoardView {
   private wide = false;
   private pixelRatio = Math.min(devicePixelRatio, 2);
   private onScreen = true;
+  /** Drawing before the shaders are ready would hold up the whole page until they are. */
+  private prepared = false;
   private frameRequest = 0;
   private changed = true;
   private settled = false;
@@ -95,8 +106,9 @@ class SceneView implements BoardView {
     this.size = options.size;
     this.side = options.side;
     this.yaw = options.side === 'w' ? 0 : Math.PI;
-    this.board = new Board(this.shadows, getComputedStyle(host).fontFamily);
-    stage.scene.add(this.board.group);
+    this.board = new Board(this.shadows, getComputedStyle(host).fontFamily, this.side);
+    this.trays.group.visible = this.wide;
+    stage.scene.add(this.board.group, this.trays.group);
     stage.setTheme(options.theme);
 
     const canvas = stage.renderer.domElement;
@@ -128,6 +140,7 @@ class SceneView implements BoardView {
     this.stage.scene.add(...samples);
     await this.stage.prepare(this.camera);
     this.stage.scene.remove(...samples);
+    this.prepared = true;
     this.host.append(this.stage.renderer.domElement);
   }
 
@@ -247,6 +260,7 @@ class SceneView implements BoardView {
   turn(side: Color): void {
     if (side === this.side) return;
     this.side = side;
+    this.board.turn(side);
     const from = this.yaw;
     const to = side === 'w' ? 0 : Math.PI;
     void this.motions.run(this.camera, 1100, (t) => {
@@ -276,6 +290,7 @@ class SceneView implements BoardView {
     this.listening.abort();
     for (const observer of this.observers) observer.disconnect();
     this.board.dispose();
+    this.trays.dispose();
     this.set.dispose();
     this.stage.renderer.domElement.remove();
     this.stage.dispose();
@@ -352,13 +367,13 @@ class SceneView implements BoardView {
     this.stage.scene.remove(actor.group);
   }
 
-  /** Knights look across the board, so that their heads are seen from the side. */
+  /** Knights look along their rank, because their heads are only told apart from other pieces in profile. */
   private facing(type: PieceSymbol, color: Color, square?: Square): number {
     const ahead = color === 'w' ? Math.PI / 2 : -Math.PI / 2;
     const file = square ? placeOf(square).file : 0;
     if (type !== 'n') return ahead + ((file * 7 + 3) % 5) * 0.35;
     const inwards = file < 4 ? -1 : 1;
-    return ahead + inwards * 0.72 * (color === 'w' ? 1 : -1);
+    return ahead + inwards * 1.36 * (color === 'w' ? 1 : -1);
   }
 
   /** The middle of a square, give or take what a hand leaves. */
@@ -417,7 +432,7 @@ class SceneView implements BoardView {
     );
   }
 
-  /** A taken piece goes to the table beside the board, or out of the picture where there is no room. */
+  /** A taken piece goes to the tray beside the board, or out of the picture where there is no room. */
   private async leave(actor: Actor, index: number): Promise<void> {
     if (this.wide) {
       await this.travel(actor, this.trayPlace(actor.color, index), { height: 1 });
@@ -475,12 +490,8 @@ class SceneView implements BoardView {
     wood.material = sharedWood;
   }
 
-  /** Taken pieces stand in two rows on the right of the player who took them. */
   private trayPlace(color: Color, index: number): Vector3 {
-    const place = this.taken.slice(0, index).filter((actor) => actor.color === color).length;
-    const near = color === 'w' ? -1 : 1;
-    const column = FRAME_HALF + 0.46 + (place >> 3) * 0.72;
-    return new Vector3(near * column, -BOARD_HEIGHT, near * (3.45 - (place % 8) * 0.8));
+    return this.trays.place(color, this.taken.slice(0, index).filter((actor) => actor.color === color).length);
   }
 
   private arrangeTaken(): void {
@@ -506,6 +517,7 @@ class SceneView implements BoardView {
     this.placeCamera();
     if (wide !== this.wide) {
       this.wide = wide;
+      this.trays.group.visible = wide;
       this.motions.finish();
       this.arrangeTaken();
     }
@@ -542,7 +554,7 @@ class SceneView implements BoardView {
   }
 
   private schedule(): void {
-    if (!this.onScreen || this.frameRequest) return;
+    if (!this.prepared || !this.onScreen || this.frameRequest) return;
     this.frameRequest = requestAnimationFrame((now) => this.frame(now));
   }
 
@@ -564,12 +576,13 @@ class SceneView implements BoardView {
   }
 
   private drawNow(): void {
+    if (!this.prepared) return;
     const { places, heights, count } = this.shadows;
     let index = 0;
     for (const { type, group } of [...this.standing.values(), ...this.taken]) {
       if (!group.visible) continue;
       const { x, y, z } = group.position;
-      const ground = Math.abs(x) > FRAME_HALF ? -BOARD_HEIGHT : 0;
+      const ground = Math.abs(x) > FRAME_HALF ? this.trays.floor : 0;
       places.value[index]!.set(x, z, Math.max(y - ground, 0), pieceSizes[type].radius);
       heights.value[index] = pieceSizes[type].height;
       index += 1;

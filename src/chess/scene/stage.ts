@@ -153,6 +153,8 @@ export class Stage {
       failIfMajorPerformanceCaveat: true,
     });
     const { renderer, scene, lamp } = this;
+    // Asking for errors waits for the shader compiler, and with it holds up the page.
+    renderer.debug.checkShaderErrors = import.meta.env.DEV;
     renderer.toneMapping = NeutralToneMapping;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;

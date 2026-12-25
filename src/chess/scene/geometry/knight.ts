@@ -115,34 +115,37 @@ export function knightField(): Field {
 
     // Mane: a raised band along the crest, cut into locks that sweep down from it.
     const fromCrest = maneDistance(x, y);
-    const phase = manePosition(x, y) * 8.6 - fromCrest * 3.4;
+    const along = manePosition(x, y);
+    // Locks of uneven width and depth: evenly spaced ones look like the plates of a shell.
+    const phase = along * 7.4 + 0.3 * Math.sin(along * 13.1 + 0.6) - fromCrest * 5.2;
     const lock = Math.abs((((phase % 1) + 1) % 1) - 0.5) * 2;
+    const depth = 0.0085 + 0.0035 * Math.sin(Math.floor(phase) * 2.4);
     const width = 0.128 - 0.03 * lock * lock;
     const band = 1 - smooth(width - 0.026, width, fromCrest);
-    const groove = smooth(0.62, 1, lock);
-    body -= band * smooth(0.27, 0.33, y) * (0.019 - 0.017 * groove);
+    const groove = smooth(0.5, 1, lock);
+    body -= band * smooth(0.27, 0.33, y) * (0.016 - depth * groove);
     // The parting on top of the crest.
     body += 0.012 * (1 - smooth(0, 0.016, z)) * band;
 
     // Cheek, the bone above the eye and the end of the nose.
     body = blend(body, egg(point, [0.128, 0.785, 0.034], [0.084, 0.112, 0.076], 0.35), 0.022);
     body = blend(body, rod(point, [0.13, 1.01, 0.062], [0.216, 0.93, 0.058], 0.024, 0.014), 0.03);
-    body = blend(body, egg(point, [0.302, 0.712, 0.026], [0.042, 0.064, 0.044], 0.35), 0.04);
+    body = blend(body, egg(point, [0.326, 0.696, 0.026], [0.044, 0.066, 0.046], 0.35), 0.04);
 
     // The flat between cheek and nose.
     body = cut(body, egg(point, [0.232, 0.806, 0.106], [0.034, 0.1, 0.042], 0.42), 0.04);
 
     // Ears, open to the front.
-    body = blend(body, rod(point, [0.052, 1.06, 0.05], [0.094, 1.18, 0.062], 0.036, 0.007), 0.024);
-    body = cut(body, rod(point, [0.1, 1.085, 0.062], [0.112, 1.15, 0.068], 0.014, 0.005), 0.012);
+    body = blend(body, rod(point, [0.052, 1.06, 0.05], [0.101, 1.203, 0.064], 0.039, 0.007), 0.024);
+    body = cut(body, rod(point, [0.102, 1.09, 0.062], [0.118, 1.17, 0.069], 0.015, 0.005), 0.012);
 
     // Eye: a socket with the ball set into it.
     body = cut(body, egg(point, [0.192, 0.93, 0.1], [0.044, 0.029, 0.034], -0.85), 0.014);
     body = blend(body, egg(point, [0.19, 0.93, 0.066], [0.03, 0.022, 0.026], -0.85), 0.003);
 
     // Nostril and mouth.
-    body = cut(body, egg(point, [0.322, 0.722, 0.07], [0.014, 0.023, 0.032], -0.35), 0.012);
-    body = cut(body, rod(point, [0.352, 0.652, 0.05], [0.236, 0.694, 0.08], 0.011, 0.008), 0.01);
+    body = cut(body, egg(point, [0.344, 0.708, 0.07], [0.015, 0.024, 0.034], -0.35), 0.012);
+    body = cut(body, rod(point, [0.378, 0.636, 0.05], [0.25, 0.684, 0.08], 0.012, 0.008), 0.01);
 
     // The hollow behind the jaw and the line from it down to the shoulder.
     body = cut(body, rod(point, [0.03, 0.72, 0.146], [0.1, 0.645, 0.13], 0.022, 0.02), 0.06);

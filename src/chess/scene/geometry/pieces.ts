@@ -77,7 +77,7 @@ export const heads: Record<'r' | 'b' | 'q' | 'n', { field: () => Field; bounds: 
   },
   n: {
     field: knightField,
-    bounds: () => ({ from: [-0.29, 0.25, -0.24], to: [0.38, 1.24, 0.24] }),
+    bounds: () => ({ from: [-0.29, 0.25, -0.24], to: [0.41, 1.25, 0.24] }),
   },
 };
 

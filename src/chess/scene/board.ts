@@ -1,8 +1,8 @@
+import type { Color } from 'chess.js';
 import {
-  BufferGeometry,
+  type BufferGeometry,
   CanvasTexture,
   DataTexture,
-  Float32BufferAttribute,
   Group,
   type Material,
   Mesh,
@@ -12,10 +12,11 @@ import {
   RGBAFormat,
   ShadowMaterial,
   SRGBColorSpace,
-  type Texture,
   Vector2,
 } from 'three';
+import { files } from '../board-view.ts';
 import { Profile } from '../pieces/profile.ts';
+import { mouldingGeometry } from './moulding.ts';
 import { type PieceShadows, occlusionShader } from './occlusion.ts';
 import { lacquered, timberUniform, timbers } from './wood.ts';
 
@@ -46,40 +47,10 @@ const frameSection = new Profile(BOARD_HALF, 0)
   .line(FRAME_HALF + 0.048, -BOARD_HEIGHT + 0.01)
   .line(FRAME_HALF + 0.038, -BOARD_HEIGHT).points;
 
-/** Four mouldings that meet in mitred corners. The grain of each runs along its own length. */
-function frameGeometry(): BufferGeometry {
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const grain: number[] = [];
-  const indices: number[] = [];
-  for (let side = 0; side < 4; side++) {
-    const angle = (side * Math.PI) / 2;
-    const [cos, sin] = [Math.round(Math.cos(angle)), Math.round(Math.sin(angle))];
-    for (const [index, { r: out, y, normalR, normalY }] of frameSection.entries()) {
-      const first = positions.length / 3;
-      for (const along of [-out, out]) {
-        positions.push(out * cos - along * sin, y, out * sin + along * cos);
-        // The section runs downwards, so its normals point into the wood.
-        normals.push(-normalR * cos, -normalY, -normalR * sin);
-        grain.push(out + side * 3.7, along + side * 11, y);
-      }
-      if (index < frameSection.length - 1) {
-        indices.push(first, first + 1, first + 2, first + 1, first + 3, first + 2);
-      }
-    }
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
-  geometry.setAttribute('grain', new Float32BufferAttribute(grain, 3));
-  geometry.setIndex(indices);
-  return geometry;
-}
-
-/** The letters and numbers of the squares, inlaid in the frame on all four sides. */
-function labelTexture(fontFamily: string): CanvasTexture {
+/** Draws the letters and numbers of the squares on the two edges that the player reads them from. */
+function drawLabels(canvas: HTMLCanvasElement, fontFamily: string, side: Color): void {
   const size = 2048;
-  const canvas = document.createElement('canvas');
+  // Setting the size also clears the canvas.
   canvas.width = size;
   canvas.height = size;
   const context = canvas.getContext('2d')!;
@@ -89,20 +60,14 @@ function labelTexture(fontFamily: string): CanvasTexture {
   context.textBaseline = 'middle';
   context.fillStyle = '#d9b37a';
   const edge = BOARD_HALF + 0.27;
-  for (const turned of [false, true]) {
-    context.setTransform(1, 0, 0, 1, size / 2, size / 2);
-    if (turned) context.rotate(Math.PI);
-    for (let index = 0; index < 8; index++) {
-      const number = turned ? 7 - index : index;
-      const at = (index - 3.5) * unit;
-      context.fillText('abcdefgh'.charAt(number), at, edge * unit);
-      context.fillText(String(number + 1), -edge * unit, -at);
-    }
+  context.translate(size / 2, size / 2);
+  if (side === 'b') context.rotate(Math.PI);
+  for (let index = 0; index < 8; index++) {
+    const number = side === 'b' ? 7 - index : index;
+    const at = (index - 3.5) * unit;
+    context.fillText(files.charAt(number), at, edge * unit);
+    context.fillText(String(number + 1), -edge * unit, -at);
   }
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  texture.anisotropy = 8;
-  return texture;
 }
 
 export class Board {
@@ -110,21 +75,27 @@ export class Board {
   private readonly cursor = { value: new Vector2(-1, -1) };
   private readonly marks = new Uint8Array(64 * 4);
   private readonly marksTexture = new DataTexture(this.marks, 8, 8, RGBAFormat);
-  private readonly parts: { geometry: BufferGeometry; material: Material; texture?: Texture }[] = [];
+  private readonly labels = new CanvasTexture(document.createElement('canvas'));
+  private readonly parts: { geometry: BufferGeometry; material: Material }[] = [];
 
-  constructor(shadows: PieceShadows, fontFamily: string) {
+  constructor(
+    shadows: PieceShadows,
+    private readonly fontFamily: string,
+    side: Color,
+  ) {
     this.marksTexture.magFilter = NearestFilter;
     this.marksTexture.minFilter = NearestFilter;
     this.marksTexture.needsUpdate = true;
 
     this.add(new PlaneGeometry(BOARD_HALF * 2, BOARD_HALF * 2).rotateX(-Math.PI / 2), this.surface(shadows));
-    this.add(frameGeometry(), this.frame(shadows));
+    this.add(mouldingGeometry(frameSection, 0, 0), this.frame(shadows));
 
-    const texture = labelTexture(fontFamily);
+    this.labels.colorSpace = SRGBColorSpace;
+    this.labels.anisotropy = 8;
+    this.turn(side);
     const labels = this.add(
       new PlaneGeometry(FRAME_HALF * 2, FRAME_HALF * 2).rotateX(-Math.PI / 2),
-      new MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.9, color: '#ffffff', depthWrite: false }),
-      texture,
+      new MeshBasicMaterial({ map: this.labels, transparent: true, opacity: 0.9, color: '#ffffff', depthWrite: false }),
     );
     labels.position.y = 0.0215;
     labels.castShadow = false;
@@ -133,6 +104,12 @@ export class Board {
     const ground = this.add(new PlaneGeometry(24, 24).rotateX(-Math.PI / 2), this.ground(shadows));
     ground.position.y = -BOARD_HEIGHT;
     ground.castShadow = false;
+  }
+
+  /** Puts the letters and numbers where this side reads them. */
+  turn(side: Color): void {
+    drawLabels(this.labels.image, this.fontFamily, side);
+    this.labels.needsUpdate = true;
   }
 
   /** Outlines the square that the keyboard is on. */
@@ -151,19 +128,19 @@ export class Board {
 
   dispose(): void {
     this.marksTexture.dispose();
-    for (const { geometry, material, texture } of this.parts) {
+    this.labels.dispose();
+    for (const { geometry, material } of this.parts) {
       geometry.dispose();
       material.dispose();
-      texture?.dispose();
     }
   }
 
-  private add(geometry: BufferGeometry, material: Material, texture?: Texture): Mesh {
+  private add(geometry: BufferGeometry, material: Material): Mesh {
     const mesh = new Mesh(geometry, material);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     this.group.add(mesh);
-    this.parts.push({ geometry, material, ...(texture && { texture }) });
+    this.parts.push({ geometry, material });
     return mesh;
   }
 
