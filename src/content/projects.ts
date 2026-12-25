@@ -72,8 +72,8 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'Three.js', 'Vite'],
     cover: {
       view: 'main',
-      alt: 'A drawing of a farmhouse beneath an elm at night, with one lit window.',
-      caption: 'The farmhouse at Hollow Elm, as a drawing.',
+      alt: 'A clapboard farmhouse at night, seen across a stone wall. The porch light and a few windows are lit, and bare woods stand behind it.',
+      caption: 'The farmhouse on the first night. Every shape, surface and sound in the game is made in code.',
     },
     source: { access: 'public', href: 'https://github.com/saifalushi1/Hollow-Elm' },
   },
