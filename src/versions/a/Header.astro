@@ -36,6 +36,8 @@ const { base, opensWithName } = Astro.props;
     top: calc(-1 * var(--person-height));
     color: #f2e6d5;
     background: var(--rosewood);
+    /* Below it, the page is often just as dark. */
+    box-shadow: 0 1px var(--rosewood-line);
     --accent: var(--boxwood);
     --person-height: 3rem;
   }
@@ -142,7 +144,8 @@ const { base, opensWithName } = Astro.props;
       --accent: var(--boxwood);
     }
 
-    .person:focus-within {
+    .person:focus-within,
+    .opensWithName .person:focus-within {
       z-index: 4;
     }
 
