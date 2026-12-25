@@ -9,7 +9,9 @@ await sharp(favicon, { density: 864 })
   .png()
   .toFile('public/apple-touch-icon.png');
 
-await sharp('src/assets/og.svg').png({ palette: true }).toFile('public/og.png');
+for (const version of ['a', 'b']) {
+  await sharp(`src/assets/og-${version}.svg`).png({ palette: true }).toFile(`public/og-${version}.png`);
+}
 
 // Head and shoulders. The photo has 540 pixels for that, so there is no larger size.
 const portrait = sharp('src/assets/portrait.jpg').extract({ left: 170, top: 14, width: 540, height: 540 });

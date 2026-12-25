@@ -50,7 +50,7 @@ A whole desktop screen is too small to read on a phone. If there is a square cut
 
 For a project the name is `<slug>-<view>`, and `cover.view` in `src/content/projects.ts` names the main view. The portrait is `saif-portrait`. While files are missing, a grey box stands in and `npm test` fails.
 
-`npm run images` rebuilds the icon sizes, `public/og.png` and the portrait from `public/favicon.svg` and `src/assets/`.
+`npm run images` rebuilds the icon sizes, the link previews `public/og-a.png` and `public/og-b.png`, and the portrait from `public/favicon.svg` and `src/assets/`.
 
 ## Chess
 
