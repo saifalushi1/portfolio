@@ -2,6 +2,7 @@
 import Shot from '../shared/Shot.astro';
 import type { ChessTheme } from './contract.ts';
 import { COMPACT_ASPECT, CONTROLS_HEIGHT } from './layout.ts';
+import { OPENING_HINT } from './words.ts';
 
 interface Props {
   theme: ChessTheme;
@@ -11,9 +12,16 @@ interface Props {
 const { theme, sizes } = Astro.props;
 ---
 
-{/* Keeps the room of the controls below the board, so that the page does not move when the game starts. */}
-<div style={`padding-bottom: ${CONTROLS_HEIGHT}`}>
-  <div style={`display: grid; aspect-ratio: ${COMPACT_ASPECT}`}>
-    <Shot name={`chess-still-${theme}`} alt="A Staunton chess set on its board, ready for a new game." sizes={sizes} />
-  </div>
+<div style={`display: grid; aspect-ratio: ${COMPACT_ASPECT}`}>
+  <Shot name={`chess-still-${theme}`} alt="A Staunton chess set on its board, ready for a new game." sizes={sizes} />
 </div>
+{/* As high as the controls of the game, so that the page does not move when it starts. */}
+<div style={`height: ${CONTROLS_HEIGHT}; line-height: 1.45`}><p>{OPENING_HINT}</p></div>
+
+<style>
+  @media (scripting: none) {
+    p {
+      display: none;
+    }
+  }
+</style>

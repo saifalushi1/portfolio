@@ -310,6 +310,7 @@
 }
 
 .chess[data-size='large'] .chess-moves {
+  min-height: 4.5rem;
   max-height: 12rem;
 }
 
@@ -343,12 +344,15 @@
 
   .chess[data-size='large'] .chess-record {
     grid-template-rows: auto 1fr auto;
-    height: calc(clamp(20rem, calc((100cqw - 17rem) / var(--chess-large-aspect)), max(20rem, 100dvh - 9rem)) - 9.75rem);
+    /* On a low window it grows below the board, so that a few moves can still be read. */
+    height: max(
+      15rem,
+      calc(clamp(20rem, calc((100cqw - 17rem) / var(--chess-large-aspect)), max(20rem, 100dvh - 9rem)) - 9.75rem)
+    );
   }
 
   .chess[data-size='large'] .chess-moves {
     max-height: none;
-    min-height: 0;
   }
 
   .chess[data-size='large'] .chess-promotion {
