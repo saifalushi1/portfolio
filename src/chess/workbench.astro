@@ -8,6 +8,7 @@ import Still from './Still.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chess workbench</title>
+    <link rel="icon" href="/favicon.svg" />
   </head>
   <body>
     <p>
@@ -21,8 +22,16 @@ import Still from './Still.astro';
 
     <style is:global>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         font-family: system-ui, sans-serif;
+        background: #f4f4f2;
+        --chess-surface: #f4f4f2;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+        background: #141517;
+        --chess-surface: #141517;
       }
 
       #chess {
@@ -44,7 +53,7 @@ import Still from './Still.astro';
 
       document.querySelector('#theme')!.addEventListener('click', () => {
         options.theme = options.theme === 'light' ? 'dark' : 'light';
-        document.documentElement.style.colorScheme = options.theme;
+        document.documentElement.classList.toggle('dark', options.theme === 'dark');
         game.setTheme(options.theme);
       });
       document.querySelector('#size')!.addEventListener('click', () => {
@@ -52,9 +61,12 @@ import Still from './Still.astro';
         element.classList.toggle('large', options.size === 'large');
         game.setSize(options.size);
       });
-      document.querySelector('#remount')!.addEventListener('click', async () => {
+      const remount = document.querySelector<HTMLButtonElement>('#remount')!;
+      remount.addEventListener('click', async () => {
+        remount.disabled = true;
         game.dispose();
         game = await mountChess(element, options);
+        remount.disabled = false;
       });
     </script>
   </body>
