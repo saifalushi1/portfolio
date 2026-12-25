@@ -1,0 +1,47 @@
+---
+import { profile } from '../content/index.ts';
+import { canonicalPath } from './routes.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Browser interface colour in each colour scheme. */
+  themeColor: { light: string; dark: string };
+  structuredData?: Record<string, unknown>;
+  /** Keeps the page out of search results. Pages under /alt/ are always kept out. */
+  noindex?: boolean;
+}
+
+const { title, description, themeColor, structuredData } = Astro.props;
+const { pathname } = Astro.url;
+const canonical = new URL(canonicalPath(pathname), Astro.site);
+const noindex = Astro.props.noindex || pathname.startsWith('/alt/');
+const preview = new URL('/og.png', Astro.site);
+const previewAlt = `${profile.name}, ${profile.role} at ${profile.employer}, ${profile.location}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.light} />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.dark} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={preview} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={previewAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}

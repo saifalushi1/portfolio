@@ -1,0 +1,66 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { findShot, srcset } from './shots.ts';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'alt' | 'sizes'> {
+  /** File name in public/shots without the width and extension, such as `house-rules-table`. */
+  name: string;
+  alt: string;
+  /** The width of the picture in the layout, so that the browser can pick a file. */
+  sizes: string;
+  /** Set on the one picture that is visible first. All others load when they are near. */
+  priority?: boolean;
+}
+
+const { name, alt, sizes, priority = false, ...rest } = Astro.props;
+const shot = await findShot(name);
+
+const ofFormat = (format: string) => shot?.files.filter((file) => file.format === format) ?? [];
+const sources = ['avif', 'webp'].map((format) => ({ format, files: ofFormat(format) }));
+const fallback = [ofFormat('jpg'), ofFormat('png'), ofFormat('webp')].find((files) => files.length > 0) ?? [];
+const defaultFile = fallback.findLast(({ width }) => width <= 1280) ?? fallback[0];
+
+if (!defaultFile) console.warn(`[shots] public/shots has no usable files for "${name}"`);
+---
+
+{
+  shot && defaultFile ? (
+    <picture>
+      {sources.map(
+        ({ format, files }) =>
+          files.length > 0 && <source type={`image/${format}`} srcset={srcset(files)} sizes={sizes} />,
+      )}
+      <img
+        src={defaultFile.src}
+        srcset={srcset(fallback)}
+        sizes={sizes}
+        width={shot.width}
+        height={shot.height}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding={priority ? undefined : 'async'}
+        {...rest}
+      />
+    </picture>
+  ) : (
+    <span
+      role="img"
+      aria-label={alt}
+      data-missing-shot={name}
+      style="display:block;aspect-ratio:16/10;background:color-mix(in srgb, currentColor 12%, transparent)"
+    />
+  )
+}
+
+<style>
+  picture {
+    display: contents;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+</style>

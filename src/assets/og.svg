@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#15171c"/>
+  <rect x="780" width="420" height="630" fill="#1f2229"/>
+  <path fill="#343943" d="M990 0h210v210H990zM780 210h210v210H780zM990 420h210v210H990z"/>
+  <path fill="#e9e6df" transform="translate(780 210) scale(6.5625)" d="M8 6h4v3h2V6h4v3h2V6h4v7l-3 2v6l2 2v3H9v-3l2-2v-6l-3-2z"/>
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" fill="#e9e6df">
+    <text x="72" y="300" font-size="100" font-weight="600" letter-spacing="-2.5">Saif Alushi</text>
+    <text x="76" y="376" font-size="42">Software Engineer</text>
+    <text x="76" y="434" font-size="42" fill="#a9adb7">Pampered Chef, Chicago</text>
+  </g>
+</svg>

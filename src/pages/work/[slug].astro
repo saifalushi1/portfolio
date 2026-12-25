@@ -1,0 +1,11 @@
+---
+import CaseStudy from '#primary/CaseStudy.astro';
+import { projectsWithCaseStudy } from '../../content/index.ts';
+
+export const getStaticPaths = () =>
+  projectsWithCaseStudy.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+
+const { project } = Astro.props;
+---
+
+<CaseStudy base="/" project={project} />
