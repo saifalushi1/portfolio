@@ -1,0 +1,158 @@
+---
+import type { Project } from '../../../content/index.ts';
+import { type Base, caseStudyPath } from '../../../shared/routes.ts';
+import Shot from '../../../shared/Shot.astro';
+import { sizes } from '../sizes.ts';
+
+interface Props {
+  base: Base;
+  project: Project;
+  first: boolean;
+}
+
+const { base, project, first } = Astro.props;
+const { slug, name, kind, year, summary, challenge, technologies, cover, source, caseStudy } = project;
+const picture = {
+  name: `${slug}-${cover.view}`,
+  alt: cover.alt,
+  sizes: sizes.wide,
+  priority: first,
+  style: `view-transition-name: cover-${slug}`,
+};
+---
+
+<article aria-labelledby={slug}>
+  <header>
+    <h3 id={slug}>{name}</h3>
+    <p class="summary">{summary}</p>
+  </header>
+
+  {
+    caseStudy ? (
+      <a class="picture" href={caseStudyPath(base, slug)} tabindex="-1" aria-label={`${name} case study`}>
+        <Shot {...picture} />
+      </a>
+    ) : (
+      <div class="picture">
+        <Shot {...picture} />
+      </div>
+    )
+  }
+
+  <div class="detail">
+    <div>
+      <h4>What was hard</h4>
+      <p>{challenge}</p>
+    </div>
+    <div>
+      <h4>{kind}, {year}</h4>
+      <p class="technologies">{technologies.join(', ')}</p>
+      <p class="links">
+        {caseStudy && <a href={caseStudyPath(base, slug)}>{name} case study</a>}
+        {
+          source.access === 'public' ? (
+            <a href={source.href} aria-label={`Code of ${name} on GitHub`}>Code on GitHub</a>
+          ) : (
+            <span>Private repository</span>
+          )
+        }
+      </p>
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    padding-top: 1.75rem;
+  }
+
+  article + article {
+    margin-top: 3.5rem;
+  }
+
+  h3 {
+    white-space: nowrap;
+    font-size: clamp(2.6rem, 2rem + 1.7vw, 3.5rem);
+  }
+
+  .summary {
+    margin-top: 0.6rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .picture {
+    display: block;
+    margin-top: 1.25rem;
+  }
+
+  .detail {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .detail p {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .detail .technologies {
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .links a {
+    padding-block: 0.25rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .links span {
+    padding-block: 0.25rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 40rem) {
+    header,
+    .detail {
+      display: grid;
+      grid-template-columns: minmax(max-content, 2fr) 3fr;
+      column-gap: 2.5rem;
+    }
+
+    header {
+      align-items: end;
+    }
+
+    .summary {
+      margin: 0;
+    }
+
+    .detail {
+      grid-template-columns: 3fr 2fr;
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    article {
+      padding-top: 0.25rem;
+    }
+
+    article + article {
+      margin-top: 6.5rem;
+    }
+  }
+</style>

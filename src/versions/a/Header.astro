@@ -1,0 +1,87 @@
+---
+import { profile } from '../../content/index.ts';
+import type { Base } from '../../shared/routes.ts';
+
+interface Props {
+  base: Base;
+  showName: boolean;
+}
+
+const { base, showName } = Astro.props;
+---
+
+<header>
+  <div class="bar">  {showName && <a class="name" href={base}>{profile.name}</a>}
+    <nav aria-label="Main">
+      <a href={`${base}#work`}>Work</a>
+      <a href={`${base}#experience`}>Experience</a>
+      <a href={`${base}#about`}>About</a>
+      <a href={`${base}#contact`}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    padding: 0.5rem var(--gutter) 0;
+    color: #f2e6d5;
+    background: var(--rosewood);
+    --accent: var(--boxwood);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 2rem;
+  }
+
+  .name {
+    padding-block: 0.6rem;
+    font: 600 1.5rem / 1 var(--display);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1.1rem, 4.4vw, 1.9rem);
+    font-size: 1rem;
+    font-weight: 550;
+  }
+
+  nav a {
+    padding-block: 0.7rem;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (min-width: 64rem) {
+    header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+      height: var(--header-height);
+      padding-block: 0;
+      color: var(--stone-text);
+      background: var(--stone);
+      --accent: var(--stone-accent);
+    }
+
+    .bar {
+      max-width: 78rem;
+      height: 100%;
+    }
+
+    nav {
+      margin-left: auto;
+    }
+  }
+</style>

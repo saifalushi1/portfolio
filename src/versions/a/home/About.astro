@@ -1,0 +1,86 @@
+---
+import { profile } from '../../../content/index.ts';
+import Shot from '../../../shared/Shot.astro';
+import ContactLinks from '../ContactLinks.astro';
+---
+
+<div class="row">
+  <section id="about" class="about field-dark" aria-labelledby="about-heading">
+    <div class="portrait">
+      <Shot name="saif-portrait" alt={`${profile.name} at a table, in a navy suit.`} sizes="(min-width: 64rem) 19rem, 12rem" />
+    </div>
+    <div class="text">
+      <h2 id="about-heading">About</h2>
+      {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section id="contact" class="contact field-light" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p>Write to me by email or on LinkedIn. I work in the {profile.location} area.</p>
+    <ContactLinks />
+  </section>
+</div>
+
+<style>
+  .about,
+  .contact {
+    padding: 3.5rem var(--gutter) 4rem;
+  }
+
+  /* On one column the skills above are dark too. */
+  .about {
+    border-top: 1px solid var(--line);
+  }
+
+  .portrait {
+    width: 11rem;
+    margin-bottom: 2rem;
+  }
+
+  .text p {
+    max-width: 38rem;
+    margin-top: 1.1rem;
+  }
+
+  .text p:first-of-type {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .contact p {
+    max-width: 24rem;
+    margin-block: 1.25rem 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .about {
+      display: grid;
+      grid-template-columns: 2fr 5fr;
+      column-gap: 2rem;
+    }
+
+    .portrait {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+    }
+
+    .about {
+      border-top: 0;
+      padding-block: 5rem 5.5rem;
+      padding-left: max(var(--side-gutter), 50vw - 60rem + var(--side-gutter));
+    }
+
+    .contact {
+      padding: 5rem var(--side-gutter) 5.5rem;
+    }
+  }
+</style>

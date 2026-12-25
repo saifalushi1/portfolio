@@ -1,5 +1,7 @@
 ---
+import { projects } from '../../content/index.ts';
 import type { NotFoundProps } from '../../shared/contract.ts';
+import { caseStudyPath } from '../../shared/routes.ts';
 import Layout from './Layout.astro';
 
 type Props = NotFoundProps;
@@ -8,7 +10,68 @@ const { base } = Astro.props;
 ---
 
 <Layout base={base} title="Page not found" description="There is no page at this address." noindex>
-  <h1>Page not found</h1>
-  <p>There is no page at this address.</p>
-  <p><a href={base}>Go to the home page</a></p>
+  <section id="content" class="side field-dark" aria-labelledby="not-found">
+    <h1 id="not-found">Page not found</h1>
+    <p>There is no page at this address.</p>
+    <a class="solid-link" href={base}>Go to the home page</a>
+  </section>
+  <section class="wide field-light" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul>
+      {
+        projects.map(({ slug, name, summary, caseStudy }) => (
+          <li>
+            <a href={caseStudy ? caseStudyPath(base, slug) : `${base}#${slug}`}>{name}</a>
+            <p>{summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Layout>
+
+<style>
+  .side {
+    padding-block: 2.5rem 3rem;
+  }
+
+  h1 {
+    font-size: 3.75rem;
+  }
+
+  .side p {
+    margin-block: 1rem 1.5rem;
+    color: var(--muted);
+  }
+
+  .wide {
+    min-height: 80vh;
+    padding-bottom: 4rem;
+  }
+
+  h2 {
+    margin-block: 2.5rem 1.5rem;
+    font-size: 2.5rem;
+  }
+
+  li {
+    max-width: 44rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  li a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .wide {
+      min-height: 100vh;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+  }
+</style>

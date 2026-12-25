@@ -1,0 +1,90 @@
+---
+import { earlierProjects } from '../../../content/index.ts';
+---
+
+<div class="earlier">
+  <h3>Earlier projects</h3>
+  <ul>
+    {
+      earlierProjects.map(({ name, year, summary, technologies, link }) => (
+        <li>
+          <h4>
+            {name}
+            {year && <span>{year}</span>}
+          </h4>
+          <p>{summary}</p>
+          <p class="technologies">{technologies.join(', ')}</p>
+          <a href={link.href} aria-label={link.label === 'Code' ? `Code of ${name}` : `${name} site`}>
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .earlier {
+    margin-top: 4rem;
+  }
+
+  h3 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 1.7rem + 0.9vw, 2.5rem);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1.5rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  h4 {
+    font-size: 1.0625rem;
+    font-weight: 650;
+  }
+
+  h4 span {
+    margin-left: 0.4em;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  p {
+    grid-column: 1 / -1;
+  }
+
+  .technologies {
+    color: var(--muted);
+  }
+
+  a {
+    grid-area: 1 / 2;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .earlier {
+      margin-top: 6.5rem;
+    }
+
+    li {
+      grid-template-columns: 9rem minmax(0, 5fr) minmax(0, 4fr) 3rem;
+      gap: 2rem;
+      align-items: baseline;
+    }
+
+    p,
+    a {
+      grid-area: auto;
+    }
+
+    a {
+      text-align: right;
+    }
+  }
+</style>

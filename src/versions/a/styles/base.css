@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light dark;
+
+  --rosewood: #2b1417;
+  --rosewood-line: #55322f;
+  --boxwood: #e4c48c;
+
+  --stone: #e9ebec;
+  --stone-text: #1c1719;
+  --stone-muted: #5a5356;
+  --stone-line: #c3c6c8;
+  --stone-accent: #7b1d2c;
+
+  --display: 'Grenze', 'Grenze Fallback', serif;
+  --text: 'Libre Franklin', 'Libre Franklin Fallback', sans-serif;
+  --code: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+  --gutter: 1.25rem;
+  --header-height: 3.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stone: #18191b;
+    --stone-text: #e7e6e4;
+    --stone-muted: #a5a3a2;
+    --stone-line: #393a3d;
+    --stone-accent: #e4c48c;
+  }
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    /* A third of the window. On very wide screens the fields grow and the content between them does not. */
+    --side: max(clamp(25rem, 33.333vw, 35rem), 50vw - 25rem);
+    --side-gutter: clamp(2rem, 2.8vw, 2.75rem);
+    --gutter: clamp(2.5rem, 3.9vw, 3.5rem);
+    --header-height: 4.75rem;
+  }
+}
+
+.field-light {
+  --bg: var(--stone);
+  --ink: var(--stone-text);
+  --muted: var(--stone-muted);
+  --line: var(--stone-line);
+  --accent: var(--stone-accent);
+}
+
+.field-dark {
+  --bg: var(--rosewood);
+  --ink: #f2e6d5;
+  --muted: #c9b0a2;
+  --line: var(--rosewood-line);
+  --accent: var(--boxwood);
+}
+
+.field-light,
+.field-dark {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 0.5rem);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 63.99rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  font: 1.0625rem / 1.6 var(--text);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.75rem, 2.3rem + 1.6vw, 3.75rem);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #2b1417;
+  background: #e4c48c;
+}
+
+code {
+  font-family: var(--code);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.solid-link {
+  display: inline-block;
+  padding: 0.6em 0.95em;
+  color: var(--bg);
+  background: var(--accent);
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.solid-link:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The board of two fields that every page starts with. */
+.frame,
+.frame > main {
+  display: contents;
+}
+
+@media (min-width: 64rem) {
+  .frame {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    background: linear-gradient(to right, var(--rosewood) var(--side), var(--stone) 0);
+  }
+
+  .side,
+  .side-rest {
+    grid-column: 1;
+    justify-self: end;
+    width: min(var(--side), 35rem);
+    padding-inline: var(--side-gutter);
+  }
+
+  .side {
+    grid-row: 1;
+  }
+
+  .side-rest {
+    grid-row: 2;
+  }
+
+  .wide {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding-top: var(--header-height);
+  }
+
+  .row {
+    grid-column: 1 / -1;
+  }
+}
+
+.side,
+.side-rest,
+.wide {
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 64rem) {
+  .side,
+  .side-rest {
+    padding-inline: var(--side-gutter);
+  }
+
+  .wide > * {
+    max-width: 78rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.28s;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}

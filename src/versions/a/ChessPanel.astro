@@ -1,26 +1,118 @@
 ---
 import Still from '../../chess/Still.astro';
+import { sizes } from './sizes.ts';
 ---
 
-<section aria-labelledby="chess-heading">
-  <h2 id="chess-heading">Chess against the computer</h2>
-  <div data-chess-still><Still theme="dark" sizes="420px" /></div>
-  <div data-chess-board></div>
+<section class="side-rest field-dark" aria-labelledby="chess-heading" data-chess>
+  <div class="panel">
+    <div class="head">
+      <h2 id="chess-heading">Chess against the computer</h2>
+      <button type="button" data-chess-open hidden>Open larger</button>
+    </div>
+    <div class="place" data-chess-place>
+      <div data-chess-still><Still theme="dark" sizes={sizes.side} /></div>
+      <div data-chess-game></div>
+    </div>
+    <p data-chess-message hidden>The game could not start in this browser.</p>
+    <noscript><p>The game needs JavaScript.</p></noscript>
+  </div>
+
+  <dialog class="field-dark" aria-labelledby="chess-dialog-heading" data-chess-dialog>
+    <div class="head">
+      <h2 id="chess-dialog-heading">Chess against the computer</h2>
+      <button type="button" data-chess-close>Close</button>
+    </div>
+    <div data-chess-large></div>
+  </dialog>
 </section>
 
-<script>
-  const board = document.querySelector<HTMLElement>('[data-chess-board]')!;
-  const still = document.querySelector<HTMLElement>('[data-chess-still]')!;
+<style>
+  section {
+    --chess-text: var(--ink);
+    --chess-muted: var(--muted);
+    --chess-surface: var(--bg);
+    --chess-line: var(--line);
+    --chess-accent: var(--accent);
+    --chess-accent-text: var(--bg);
+    padding-block: 2.5rem 3rem;
+  }
 
-  const nearby = new IntersectionObserver(
-    async ([entry]) => {
-      if (!entry?.isIntersecting) return;
-      nearby.disconnect();
-      const { mountChess } = await import('../../chess/index.ts');
-      await mountChess(board, { theme: 'dark', size: 'compact' });
-      still.hidden = true;
-    },
-    { rootMargin: '300px' },
-  );
-  nearby.observe(board);
+  .panel {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font: 650 1rem / 1.4 var(--text);
+  }
+
+  button {
+    flex: none;
+    padding: 0.35rem 0;
+    border: 0;
+    color: var(--accent);
+    background: none;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  dialog {
+    width: min(76rem, 100vw - 2rem);
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 1.25rem clamp(1rem, 2.4vw, 2rem) 1.75rem;
+    border: 1px solid var(--line);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: rgb(12 6 7 / 0.72);
+  }
+
+  @media (max-width: 39.99rem) {
+    dialog {
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      border: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      padding-block: 0 2rem;
+    }
+
+    .panel {
+      position: sticky;
+      top: 1.5rem;
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  import { setUpChess } from './chess-panel.ts';
+
+  setUpChess(document.querySelector<HTMLElement>('[data-chess]')!);
 </script>

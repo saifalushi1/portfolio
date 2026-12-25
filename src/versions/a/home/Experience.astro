@@ -1,0 +1,202 @@
+---
+import { education, employers, skillGroups } from '../../../content/index.ts';
+import { formatPeriod } from '../../../shared/dates.ts';
+---
+
+<div class="row">
+  <section id="experience" class="jobs field-light" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    {
+      employers.map(({ name, location, roles }) => (
+        <article>
+          <header>
+            <h3>{name}</h3>
+            <p>{location}</p>
+          </header>
+          <div>
+            {roles.map(({ title, start, end, summary, points }) => (
+              <div class="role">
+                <h4>{title}</h4>
+                <p class="period">{formatPeriod(start, end)}</p>
+                {summary && <p>{summary}</p>}
+                <ul>
+                  {points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <div class="background field-dark">
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <dl>
+        {
+          skillGroups.map(({ label, skills }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{skills.join(', ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <section aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <dl>
+        {
+          education.map(({ school, credential, location }) => (
+            <div>
+              <dt>{credential}</dt>
+              <dd>{school}, {location}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</div>
+
+<style>
+  .jobs,
+  .background {
+    padding: 3.5rem var(--gutter) 4rem;
+  }
+
+  .jobs h2 {
+    margin-bottom: 2.25rem;
+  }
+
+  article + article {
+    margin-top: 2.75rem;
+    padding-top: 2.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: 1.9rem;
+  }
+
+  header p,
+  .period {
+    color: var(--muted);
+  }
+
+  header p {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  header {
+    margin-bottom: 1.25rem;
+  }
+
+  .role + .role {
+    margin-top: 2rem;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 46rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .period {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .role > p:not(.period) {
+    margin-top: 0.6rem;
+  }
+
+  .role ul {
+    margin-top: 0.6rem;
+  }
+
+  .role li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .role li + li {
+    margin-top: 0.45rem;
+  }
+
+  .role li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--accent);
+  }
+
+  .background h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2.25rem;
+  }
+
+  .background section + section {
+    margin-top: 3.5rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  dd {
+    line-height: 1.5;
+  }
+
+  @media (min-width: 40rem) {
+    article {
+      display: grid;
+      grid-template-columns: 2fr 5fr;
+      column-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .background dl {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+    }
+
+    .jobs {
+      padding-block: 5rem 5.5rem;
+      padding-left: max(var(--side-gutter), 50vw - 60rem + var(--side-gutter));
+    }
+
+    .background {
+      padding: 5rem var(--side-gutter) 5.5rem;
+    }
+
+    .background > section {
+      max-width: 27rem;
+    }
+  }
+</style>

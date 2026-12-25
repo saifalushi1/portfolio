@@ -1,63 +1,213 @@
 ---
-import { Code } from 'astro:components';
+import { projectsWithCaseStudy } from '../../content/index.ts';
 import type { CaseStudyProps } from '../../shared/contract.ts';
 import Rich from '../../shared/Rich.astro';
 import Shot from '../../shared/Shot.astro';
 import { projectStructuredData } from '../../shared/structured-data.ts';
+import Blocks from './case-study/Blocks.astro';
+import NextProject from './case-study/NextProject.astro';
 import Layout from './Layout.astro';
+import { sizes } from './sizes.ts';
 
 type Props = CaseStudyProps;
 
 const { base, project } = Astro.props;
-const { caseStudy, cover, slug } = project;
+const { caseStudy, cover, kind, name, slug, source, summary, technologies, year } = project;
+
+const position = projectsWithCaseStudy.findIndex((candidate) => candidate.slug === slug);
+const next = projectsWithCaseStudy[(position + 1) % projectsWithCaseStudy.length]!;
 ---
 
 <Layout
   base={base}
-  title={`${project.name}, a project by Saif Alushi`}
-  description={project.summary}
+  title={`${name}, a project by Saif Alushi`}
+  description={summary}
   structuredData={projectStructuredData(Astro.site!, project)}
 >
-  <h1>{project.name}</h1>
-  <p>{caseStudy.intro}</p>
-  <Shot name={`${slug}-${cover.view}`} alt={cover.alt} sizes="100vw" priority />
-  <dl>
+  <section id="content" class="side field-dark" aria-labelledby="name">
+    <h1 id="name">{name}</h1>
+    <p class="kind">{kind}, {year}</p>
+    <p class="summary">{summary}</p>
     {
-      caseStudy.facts.map(({ label, value }) => (
-        <>
-          <dt>{label}</dt>
-          <dd><Rich text={value} /></dd>
-        </>
+      source.access === 'public' ? (
+        <a class="solid-link" href={source.href}>Code on GitHub</a>
+      ) : (
+        <p class="private">Private repository</p>
+      )
+    }
+    <dl>
+      <div>
+        <dt>Built with</dt>
+        <dd>{technologies.join(', ')}</dd>
+      </div>
+      {
+        caseStudy.facts.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd><Rich text={value} /></dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <article class="wide field-light" aria-labelledby="name">
+    <Shot
+      name={`${slug}-${cover.view}`}
+      alt={cover.alt}
+      sizes={sizes.wide}
+      priority
+      style={`view-transition-name: cover-${slug}`}
+    />
+    <p class="caption">{cover.caption}</p>
+    <p class="intro"><Rich text={caseStudy.intro} /></p>
+    {
+      caseStudy.sections.map(({ id, heading, blocks }) => (
+        <section id={id}>
+          <h2>{heading}</h2>
+          <Blocks slug={slug} blocks={blocks} />
+        </section>
       ))
     }
-  </dl>
-  {
-    caseStudy.sections.map(({ id, heading, blocks }) => (
-      <section id={id}>
-        <h2>{heading}</h2>
-        {blocks.map((block) => {
-          switch (block.type) {
-            case 'text':
-              return <p><Rich text={block.text} /></p>;
-            case 'list':
-              return <ul>{block.items.map((item) => <li><Rich text={item} /></li>)}</ul>;
-            case 'code':
-              return (
-                <figure>
-                  <Code code={block.code} lang={block.lang} themes={{ light: 'github-light', dark: 'github-dark' }} />
-                  <figcaption><Rich text={block.caption} /></figcaption>
-                </figure>
-              );
-            case 'shot':
-              return (
-                <figure>
-                  <Shot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} sizes="100vw" />
-                  <figcaption>{block.shot.caption}</figcaption>
-                </figure>
-              );
-          }
-        })}
-      </section>
-    ))
-  }
+  </article>
+
+  <nav class="side-rest field-dark" aria-label="On this page">
+    <div>
+      <p>On this page</p>
+      <ul>
+        {caseStudy.sections.map(({ id, heading }) => <li><a href={`#${id}`}>{heading}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <NextProject base={base} project={next} />
 </Layout>
+
+<style>
+  .side {
+    padding-block: 2rem 2.5rem;
+  }
+
+  h1 {
+    margin-left: -0.03em;
+    font-size: clamp(3.25rem, 14vw, 4.75rem);
+    line-height: 0.9;
+  }
+
+  .kind {
+    margin-top: 0.9rem;
+    font-size: 1.15rem;
+    font-weight: 550;
+  }
+
+  .summary {
+    max-width: 36rem;
+    margin-block: 0.6rem 1.4rem;
+    color: var(--muted);
+  }
+
+  .private {
+    font-weight: 600;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  dt,
+  nav p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  dd {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  article {
+    padding-block: 1.25rem 4rem;
+  }
+
+  .caption {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .intro {
+    max-width: 44rem;
+    margin-top: 2rem;
+    font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  article section {
+    margin-top: 3.5rem;
+  }
+
+  h2 {
+    max-width: 20em;
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 1.7rem + 0.9vw, 2.6rem);
+  }
+
+  nav {
+    display: none;
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .side {
+      padding-block: 2.6rem 2.5rem;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 5.4vw, 5.75rem);
+    }
+
+    article {
+      padding-top: var(--header-height);
+      padding-bottom: 6rem;
+    }
+
+    article section {
+      margin-top: 5rem;
+    }
+
+    nav {
+      display: block;
+      padding-bottom: 2.5rem;
+    }
+
+    nav div {
+      position: sticky;
+      top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      scroll-target-group: auto;
+    }
+
+    li a {
+      display: block;
+      padding-block: 0.3rem;
+      text-decoration: none;
+    }
+
+    li a:hover {
+      text-decoration: underline;
+    }
+
+    li a:target-current {
+      color: var(--accent);
+    }
+  }
+</style>

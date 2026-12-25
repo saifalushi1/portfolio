@@ -1,0 +1,33 @@
+@font-face {
+  font-family: 'Grenze';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/grenze/files/grenze-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Libre Franklin';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2') format('woff2');
+}
+
+/* System fonts scaled to the same width and line height, so that text does not move when the real font arrives. */
+@font-face {
+  font-family: 'Grenze Fallback';
+  font-weight: 600;
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold');
+  size-adjust: 86.8%;
+  ascent-override: 126.7%;
+  descent-override: 43.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Libre Franklin Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 102.8%;
+  ascent-override: 94%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}

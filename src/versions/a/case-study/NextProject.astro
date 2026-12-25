@@ -1,0 +1,78 @@
+---
+import type { ProjectWithCaseStudy } from '../../../content/index.ts';
+import { type Base, caseStudyPath } from '../../../shared/routes.ts';
+import Shot from '../../../shared/Shot.astro';
+import ContactLinks from '../ContactLinks.astro';
+
+interface Props {
+  base: Base;
+  project: ProjectWithCaseStudy;
+}
+
+const { base, project } = Astro.props;
+const { slug, name, summary, cover } = project;
+---
+
+<div class="row">
+  <section class="next field-dark" aria-labelledby="next-heading">
+    <div class="picture"><Shot name={`${slug}-${cover.view}`} alt="" sizes="(min-width: 40rem) 26rem, 100vw" /></div>
+    <div>
+      <p class="label">Next project</p>
+      <h2 id="next-heading"><a href={caseStudyPath(base, slug)}>{name}</a></h2>
+      <p>{summary}</p>
+    </div>
+  </section>
+
+  <section class="contact field-light" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <ContactLinks />
+  </section>
+</div>
+
+<style>
+  section {
+    padding: 3rem var(--gutter);
+  }
+
+  .next {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .label {
+    color: var(--muted);
+  }
+
+  h2 {
+    margin-block: 0.4rem 0.8rem;
+    font-size: 2.5rem;
+  }
+
+  .contact h2 {
+    margin-block: 0 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .next {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+    }
+
+    .next {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 26rem);
+      padding-block: 4rem;
+      padding-left: max(var(--side-gutter), 50vw - 60rem + var(--side-gutter));
+    }
+
+    .contact {
+      padding: 4rem var(--side-gutter);
+    }
+  }
+</style>

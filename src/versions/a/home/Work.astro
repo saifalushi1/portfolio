@@ -1,0 +1,30 @@
+---
+import { projects } from '../../../content/index.ts';
+import type { Base } from '../../../shared/routes.ts';
+import EarlierProjects from './EarlierProjects.astro';
+import ProjectEntry from './ProjectEntry.astro';
+
+interface Props {
+  base: Base;
+}
+
+const { base } = Astro.props;
+---
+
+<section id="work" class="wide field-light" aria-labelledby="work-heading">
+  <h2 id="work-heading" class="visually-hidden">Work</h2>
+  {projects.map((project, index) => <ProjectEntry base={base} project={project} first={index === 0} />)}
+  <EarlierProjects />
+</section>
+
+<style>
+  section {
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      padding-bottom: 5.5rem;
+    }
+  }
+</style>

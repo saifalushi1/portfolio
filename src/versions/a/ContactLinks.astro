@@ -1,0 +1,30 @@
+---
+import { profile } from '../../content/index.ts';
+---
+
+<ul>
+  <li><a class="solid-link" href={profile.resume} type="application/pdf">Résumé (PDF)</a></li>
+  <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+  <li><a href={profile.github} rel="me">GitHub</a></li>
+  <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    align-items: center;
+    gap: 0.5rem 1.15rem;
+  }
+
+  a:not(.solid-link) {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    ul {
+      grid-template-columns: repeat(4, max-content);
+    }
+  }
+</style>

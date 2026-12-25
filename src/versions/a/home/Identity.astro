@@ -1,0 +1,48 @@
+---
+import { profile } from '../../../content/index.ts';
+import ContactLinks from '../ContactLinks.astro';
+---
+
+<section id="content" class="side field-dark" aria-labelledby="name">
+  <h1 id="name">{profile.name}</h1>
+  <p class="role">{profile.role} at {profile.employer}, {profile.location}</p>
+  <p class="intro">{profile.intro}</p>
+  <ContactLinks />
+</section>
+
+<style>
+  section {
+    padding-block: 1rem 1.75rem;
+  }
+
+  h1 {
+    margin-left: -0.03em;
+    font-size: clamp(3.75rem, 21.6vw, 6.5rem);
+    line-height: 0.85;
+    white-space: nowrap;
+  }
+
+  .role {
+    margin-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: 550;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  .intro {
+    max-width: 34rem;
+    margin-block: 0.7rem 1.4rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      padding-block: 2.6rem 2rem;
+    }
+
+    h1 {
+      font-size: clamp(4.75rem, 6.3vw, 6.75rem);
+    }
+  }
+</style>
