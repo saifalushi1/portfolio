@@ -1,0 +1,89 @@
+---
+import { profile } from '../../content/index.ts';
+import Shot from '../../shared/Shot.astro';
+import Board from './Board.astro';
+import { solution } from './problem.ts';
+---
+
+<section id="about" class="split" aria-labelledby="about-heading">
+  <div class="text">
+    <h2 id="about-heading" class="display">About</h2>
+    {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <div class="squares">
+    <Shot name="saif-portrait" alt={`Portrait of ${profile.name}`} sizes="(min-width: 64rem) 32vw, (min-width: 44rem) 50vw, 100vw" />
+    <figure>
+      <Board />
+      <figcaption>
+        <strong>White to move, mate in two.</strong>{' '}
+        This problem is credited to Paul Morphy.
+        <details>
+          <summary>Solution</summary>
+          <p>
+            1. {solution.key}. If the pawn takes the rook, 2. {solution.pawnTakes} is mate. If the bishop moves,
+            2. {solution.bishopMoves} is mate.
+          </p>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  section {
+    border-top: 1px solid var(--ink);
+  }
+
+  .text {
+    padding-block: var(--section);
+  }
+
+  p {
+    max-width: 36em;
+    margin-top: 1rem;
+  }
+
+  .squares {
+    display: grid;
+    padding: 0;
+  }
+
+  .squares :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  figcaption {
+    padding: 1rem var(--margin) 1.75rem;
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: 0.4rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  details p {
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 44rem) {
+    .squares {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    figcaption {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .text {
+      padding-block: calc(var(--margin) - 0.35rem) var(--margin);
+    }
+  }
+</style>

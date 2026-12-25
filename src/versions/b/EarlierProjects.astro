@@ -1,0 +1,42 @@
+---
+import { earlierProjects } from '../../content/index.ts';
+---
+
+<div class="split earlier">
+  <h3 class="title">Earlier projects</h3>
+  <ul>
+    {
+      earlierProjects.map(({ name, year, summary, technologies, link }) => (
+        <li>
+          <h4><a href={link.href}>{name}</a>{' '}<span class="aside">{year}</span></h4>
+          <p>{summary}{' '}<span class="aside">{technologies.join(', ')}.</span></p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .earlier {
+    row-gap: 1rem;
+    padding-block: var(--section);
+  }
+
+  li {
+    display: grid;
+    column-gap: calc(var(--margin) / 2);
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  li:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 44rem) {
+    li {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { describe, position, readPieces } from './problem.ts';
+
+const pieces = readPieces(position);
+const darkSquares = Array.from({ length: 64 }, (_, index) => ({ x: index % 8, y: Math.floor(index / 8) })).filter(
+  ({ x, y }) => (x + y) % 2 === 1,
+);
+---
+
+{/* Each piece is drawn in a square of 100 units with its middle at 0. */}
+<svg viewBox="0 0 800 800" role="img" aria-label={`A chess position. ${describe(pieces)}`}>
+  <defs>
+    <g id="foot">
+      <path d="M-29 90v-6q0-5 6-7h46q6 2 6 7v6z"></path>
+    </g>
+    <g id="pawn">
+      <path d="M-15 77C-14 64-6 60-5.500 46h11C6 60 14 64 15 77z"></path>
+      <rect x="-12.500" y="41" width="25" height="6" rx="3"></rect>
+      <circle cy="29" r="13"></circle>
+      <path d="M-24 90v-6q0-5 6-7h36q6 2 6 7v6z"></path>
+    </g>
+    <g id="rook">
+      <path d="M-18 77C-15 66-13 54-13 41h26c0 13 2 25 5 36z"></path>
+      <rect x="-19" y="36" width="38" height="6" rx="2"></rect>
+      <path d="M-22 36V15h9.500v7h7.500v-7h10v7h7.500v-7H22v21z"></path>
+      <use href="#foot"></use>
+    </g>
+    <g id="bishop">
+      <path d="M-16 77C-14 64-7 61-6 48H6c1 13 8 16 10 29z"></path>
+      <rect x="-14" y="43" width="28" height="6" rx="3"></rect>
+      <path d="M0 11c9 7 15 15 14 23-1 6-6 9-14 9s-13-3-14-9c-1-8 5-16 14-23z"></path>
+      <path class="cut" d="M10 20-1 31"></path>
+      <circle cy="8" r="4.500"></circle>
+      <use href="#foot"></use>
+    </g>
+    <g id="king">
+      <path d="M-18 77C-15 63-8 59-7 45H7c1 14 8 18 11 32z"></path>
+      <rect x="-17" y="40" width="34" height="6" rx="3"></rect>
+      <path d="M-11 40-17 20q17-7 34 0l-6 20z"></path>
+      <path d="M0 1 5.500 9 0 17-5.500 9z"></path>
+      <use href="#foot"></use>
+    </g>
+  </defs>
+  <rect class="light" width="800" height="800"></rect>
+  {darkSquares.map(({ x, y }) => <rect class="dark" x={x * 100} y={y * 100} width="100" height="100" />)}
+  {
+    pieces.map(({ kind, side, column, row }) => (
+      <use class={side} href={`#${kind}`} transform={`translate(${column * 100 + 50} ${row * 100 + 7}) scale(0.94)`} />
+    ))
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  .light {
+    fill: var(--square-light);
+  }
+
+  .dark {
+    fill: var(--square-dark);
+  }
+
+  .White,
+  .Black {
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+
+  .White {
+    fill: #f7f9fa;
+    stroke: #11181b;
+  }
+
+  .Black {
+    fill: #11181b;
+    stroke: #11181b;
+  }
+
+  .cut {
+    stroke: #8d9ba1;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+</style>

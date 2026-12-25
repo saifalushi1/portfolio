@@ -1,0 +1,150 @@
+---
+import { education, employers, skillGroups } from '../../content/index.ts';
+import { formatPeriod } from '../../shared/dates.ts';
+---
+
+<section id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="display">Experience</h2>
+
+  {
+    employers.map(({ name, location, roles }) => (
+      <article class="split row">
+        <h3 class="title">
+          {name}{' '}<span class="aside">{location}</span>
+        </h3>
+        <div>
+          {roles.map(({ title, start, end, summary, points }) => (
+            <div class="role">
+              <h4>
+                {title}{' '}
+                <span class="aside">{formatPeriod(start, end)}</span>
+              </h4>
+              {summary && <p>{summary}</p>}
+              <ul>{points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))
+  }
+
+  <div class="split row">
+    <h3 class="title">Education</h3>
+    <ul>
+      {
+        education.map(({ school, credential, location }) => (
+          <li class="school">
+            <strong>{school}</strong>{' '}<span>{credential}</span>{' '}<span class="aside">{location}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="split row">
+    <h3 class="title">Skills</h3>
+    <dl>
+      {
+        skillGroups.map(({ label, skills }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{skills.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: calc(var(--margin) - 0.35rem);
+    border-top: 1px solid var(--ink);
+  }
+
+  h2 {
+    padding: 0 var(--margin) var(--margin);
+  }
+
+  .row {
+    row-gap: 1rem;
+    padding-block: var(--margin);
+    border-top: 1px solid var(--rule);
+  }
+
+  .title .aside {
+    display: block;
+    font-size: var(--size-text);
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+
+  h4,
+  .school strong {
+    font-size: var(--size-lead);
+    line-height: 1.4;
+  }
+
+  h4 .aside {
+    font-size: var(--size-text);
+  }
+
+  .role {
+    max-width: 44rem;
+  }
+
+  .role + .role {
+    margin-top: 1.75rem;
+  }
+
+  .role li {
+    position: relative;
+    margin-top: 0.45rem;
+    padding-left: 1.4rem;
+  }
+
+  .role li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  .school + .school {
+    margin-top: 0.6rem;
+  }
+
+  .school strong {
+    display: block;
+  }
+
+  dl > div {
+    display: grid;
+    padding-block: 0.6rem;
+  }
+
+  dl > div + div {
+    border-top: 1px solid var(--rule);
+  }
+
+  dl > div:first-child {
+    padding-top: 0;
+  }
+
+  dl > div:last-child {
+    padding-bottom: 0;
+  }
+
+  @media (min-width: 44rem) {
+    dl > div {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      column-gap: calc(var(--margin) / 2);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .title {
+      margin-top: -0.35rem;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import { profile } from '../../content/index.ts';
+
+interface Props {
+  withEmail?: boolean;
+}
+
+const { withEmail = false } = Astro.props;
+---
+
+<ul class="links">
+  <li><a class="resume" href={profile.resume}>Résumé (PDF)</a></li>
+  <li><a href={profile.github}>GitHub</a></li>
+  <li><a href={profile.linkedin}>LinkedIn</a></li>
+  {withEmail && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+</ul>
+
+<style>
+  ul {
+    align-items: center;
+    margin-top: clamp(1rem, 1.9vw, 2.25rem);
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.55rem;
+  }
+
+  li {
+    padding-block: 0;
+  }
+
+  .resume {
+    padding-inline: 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration-color: transparent;
+  }
+
+  .resume:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+  }
+
+  .resume:focus-visible {
+    outline-color: var(--ink);
+  }
+</style>

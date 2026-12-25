@@ -1,0 +1,160 @@
+---
+import type { Project } from '../../content/index.ts';
+import { caseStudyPath, type Base } from '../../shared/routes.ts';
+import Shot from '../../shared/Shot.astro';
+
+interface Props {
+  base: Base;
+  project: Project;
+  /** The top of the case study: the same block, with the project's colour behind the text as well. */
+  open?: boolean;
+  /** Set when the picture is visible first. */
+  priority?: boolean;
+}
+
+const { base, project, open = false, priority } = Astro.props;
+const { slug, name, year, summary, challenge, technologies, cover, source, caseStudy } = project;
+const Heading = open ? 'h1' : 'h3';
+
+// Shared by the home page and the case study, so that the block opens up between the two.
+const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
+---
+
+<article class:list={['split', { open }]} data-project={slug}>
+  {open && <div class="ground" style={moves('ground')} />}
+  <div class="text" style={moves('text')}>
+    <div>
+      <Heading class="title">{name}{' '}<span class="year">{year}</span></Heading>
+      <p class="summary"><strong>{summary}</strong></p>
+    </div>
+    <div class="analysis">
+      <p>{open && caseStudy ? caseStudy.intro : challenge}</p>
+      <div class="facts">
+        <p class="technologies">{technologies.join(', ')}</p>
+        <p class="links">
+          {!open && caseStudy && <a href={caseStudyPath(base, slug)}>How {name} works</a>}
+          {source.access === 'public' ? <a href={source.href}>Code on GitHub</a> : <span>Private repository</span>}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="picture">
+    {!open && <div class="ground" style={moves('ground')} />}
+    <Shot
+      name={`${slug}-${cover.view}`}
+      alt={cover.alt}
+      sizes="(min-width: 64rem) min(56vw, 80rem), 94vw"
+      priority={priority}
+      style={moves('shot')}
+    />
+  </div>
+</article>
+
+<style>
+  article,
+  .picture {
+    position: relative;
+  }
+
+  .ground {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--field);
+  }
+
+  article {
+    isolation: isolate;
+  }
+
+  .open {
+    color: var(--on-field);
+  }
+
+  .picture {
+    padding-block: var(--margin);
+  }
+
+  .picture :global(img) {
+    position: relative;
+    width: 100%;
+    max-width: 80rem;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.5rem 2.75rem;
+  }
+
+  .year {
+    font-weight: 400;
+  }
+
+  .summary {
+    margin-top: 0.6rem;
+    font-size: var(--size-lead);
+    line-height: 1.4;
+  }
+
+  .technologies {
+    color: var(--muted);
+    font-size: var(--size-small);
+  }
+
+  .open .technologies {
+    color: inherit;
+  }
+
+  .facts {
+    margin-top: 0.9rem;
+  }
+
+  .links {
+    margin-block: 0.2rem -0.55rem;
+  }
+
+  @media (max-width: 63.99rem) {
+    .picture {
+      order: -1;
+      padding: var(--margin);
+    }
+
+    .open .picture {
+      order: 0;
+      padding-top: 0;
+    }
+
+    .open .text {
+      padding-bottom: 1.75rem;
+    }
+  }
+
+  @media (min-width: 44rem) and (max-width: 63.99rem) {
+    .text {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+      column-gap: calc(2 * var(--margin));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    article:not(.open) .text::before {
+      content: '';
+      position: absolute;
+      inset: 0 62.5% auto 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .text {
+      align-content: space-between;
+      grid-template-rows: auto 1fr;
+      padding-block: calc(var(--margin) - 0.35rem) var(--margin);
+    }
+
+    .analysis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+</style>

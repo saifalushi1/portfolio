@@ -1,63 +1,244 @@
 ---
 import { Code } from 'astro:components';
+import { profile, projects } from '../../content/index.ts';
 import type { CaseStudyProps } from '../../shared/contract.ts';
 import Rich from '../../shared/Rich.astro';
+import { caseStudyPath } from '../../shared/routes.ts';
 import Shot from '../../shared/Shot.astro';
 import { projectStructuredData } from '../../shared/structured-data.ts';
+import { codeTheme } from './code-theme.ts';
+import Contact from './Contact.astro';
 import Layout from './Layout.astro';
+import Project from './Project.astro';
 
 type Props = CaseStudyProps;
 
 const { base, project } = Astro.props;
-const { caseStudy, cover, slug } = project;
+const { caseStudy, slug } = project;
+
+const others = projects.filter((other) => other.caseStudy && other.slug !== slug);
 ---
 
 <Layout
   base={base}
-  title={`${project.name}, a project by Saif Alushi`}
+  title={`${project.name}, a project by ${profile.name}`}
   description={project.summary}
   structuredData={projectStructuredData(Astro.site!, project)}
 >
-  <h1>{project.name}</h1>
-  <p>{caseStudy.intro}</p>
-  <Shot name={`${slug}-${cover.view}`} alt={cover.alt} sizes="100vw" priority />
-  <dl>
-    {
-      caseStudy.facts.map(({ label, value }) => (
-        <>
-          <dt>{label}</dt>
-          <dd><Rich text={value} /></dd>
-        </>
-      ))
-    }
-  </dl>
+  <Project base={base} project={project} open priority />
+
+  <div class="split overview">
+    <nav aria-label="On this page">
+      <ul>
+        {caseStudy.sections.map(({ id, heading }) => <li><a href={`#${id}`}>{heading}</a></li>)}
+      </ul>
+    </nav>
+    <dl>
+      {
+        caseStudy.facts.map(({ label, value }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd><Rich text={value} /></dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
   {
     caseStudy.sections.map(({ id, heading, blocks }) => (
-      <section id={id}>
-        <h2>{heading}</h2>
-        {blocks.map((block) => {
-          switch (block.type) {
-            case 'text':
-              return <p><Rich text={block.text} /></p>;
-            case 'list':
-              return <ul>{block.items.map((item) => <li><Rich text={item} /></li>)}</ul>;
-            case 'code':
-              return (
-                <figure>
-                  <Code code={block.code} lang={block.lang} themes={{ light: 'github-light', dark: 'github-dark' }} />
-                  <figcaption><Rich text={block.caption} /></figcaption>
-                </figure>
-              );
-            case 'shot':
-              return (
-                <figure>
-                  <Shot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} sizes="100vw" />
-                  <figcaption>{block.shot.caption}</figcaption>
-                </figure>
-              );
-          }
-        })}
+      <section id={id} class="split" aria-labelledby={`${id}-heading`}>
+        <h2 id={`${id}-heading`} class="title">{heading}</h2>
+        <div class="blocks">
+          {blocks.map((block) => {
+            switch (block.type) {
+              case 'text':
+                return <p><Rich text={block.text} /></p>;
+              case 'list':
+                return <ul>{block.items.map((item) => <li><Rich text={item} /></li>)}</ul>;
+              case 'code':
+                return (
+                  <figure>
+                    <Code code={block.code} lang={block.lang} theme={codeTheme} />
+                    <figcaption><Rich text={block.caption} /></figcaption>
+                  </figure>
+                );
+              case 'shot':
+                return (
+                  <figure class="shot" data-project={slug}>
+                    <Shot
+                      name={`${slug}-${block.shot.view}`}
+                      alt={block.shot.alt}
+                      sizes="(min-width: 64rem) min(56vw, 80rem), 94vw"
+                    />
+                    <figcaption><Rich text={block.shot.caption} /></figcaption>
+                  </figure>
+                );
+            }
+          })}
+        </div>
       </section>
     ))
   }
+
+  <nav class="others" aria-label="Other projects">
+    {
+      others.map((other) => (
+        <a href={caseStudyPath(base, other.slug)} data-project={other.slug}>
+          <strong class="title">{other.name}</strong>
+          <span>{other.summary}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <Contact />
 </Layout>
+
+<style>
+  .overview {
+    row-gap: 2rem;
+    padding-block: var(--section);
+  }
+
+  .overview li a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+
+  dl > div {
+    display: grid;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  dl > div:first-child {
+    padding-top: 0.3rem;
+    border-top: 0;
+  }
+
+  section {
+    row-gap: 1rem;
+    padding-block: calc(var(--section) * 0.75) var(--section);
+    border-top: 1px solid var(--ink);
+  }
+
+  .blocks > * + * {
+    margin-top: 1.1rem;
+  }
+
+  .blocks > p,
+  .blocks li,
+  figcaption {
+    max-width: 38em;
+  }
+
+  .blocks li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+
+  .blocks li + li {
+    margin-top: 0.6rem;
+  }
+
+  .blocks li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  .blocks > figure {
+    margin-block: 2.5rem;
+  }
+
+  .blocks > figure:last-child {
+    margin-bottom: 0;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: var(--size-small);
+  }
+
+  figure :global(pre) {
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+    font-size: var(--size-small);
+    line-height: 1.6;
+    tab-size: 2;
+  }
+
+  /* The field runs to the edge of the page, as it does on the home page. */
+  .shot {
+    margin-inline: calc(-1 * var(--margin));
+    padding: var(--margin);
+    background: var(--field);
+    color: var(--on-field);
+  }
+
+  .shot :global(img) {
+    width: 100%;
+    max-width: 80rem;
+  }
+
+  .shot figcaption {
+    color: inherit;
+  }
+
+  .others {
+    display: grid;
+  }
+
+  .others a {
+    display: block;
+    padding: var(--section) var(--margin);
+    background: var(--field);
+    color: var(--on-field);
+    text-decoration: none;
+  }
+
+  .others a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .others a:focus-visible {
+    outline-offset: -0.75rem;
+  }
+
+  .others strong {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .others span {
+    display: block;
+    max-width: 32em;
+  }
+
+  @media (min-width: 44rem) {
+    dl > div {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      column-gap: calc(var(--margin) / 2);
+    }
+
+    .others {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    section {
+      row-gap: 0;
+    }
+
+    section > h2 {
+      position: sticky;
+      top: calc(var(--header) + 1.5rem);
+      align-self: start;
+      margin-top: -0.35rem;
+    }
+  }
+</style>

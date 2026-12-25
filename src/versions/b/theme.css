@@ -1,0 +1,257 @@
+/*
+  Version B, "main line".
+
+  Chess books print the moves of the game in bold and the analysis in regular. This version does the
+  same: whoever reads only the bold text gets the short account, and the regular text explains it.
+  The page is divided 3:5 throughout, the pictures are 8:5, and each project owns one flat colour.
+*/
+
+/* Georgia, adjusted to the width and height of Literata, so that nothing moves when the font arrives. */
+@font-face {
+  font-family: 'Literata Fallback';
+  font-weight: 400;
+  src: local('Georgia');
+  size-adjust: 106.8%;
+  ascent-override: 110%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Literata Fallback';
+  font-weight: 700;
+  src: local('Georgia Bold');
+  size-adjust: 97.9%;
+  ascent-override: 120%;
+  descent-override: 31.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #f0f3f4;
+  --sunk: #e2e7e9;
+  --ink: #11181b;
+  --muted: #4a565b;
+  --rule: #b3bdc1;
+
+  --house-rules: #e3ab45;
+  --cut-to-us: #9d3450;
+  --cue-us-in: #e09a80;
+  --hollow-elm: #8ba1ad;
+
+  --square-light: #d3dbde;
+  --square-dark: #7d9099;
+
+  --margin: clamp(1.25rem, 3.2vw, 4.5rem);
+  --section: clamp(2.75rem, 5vw, 6rem);
+  --header: 3.75rem;
+
+  --size-small: clamp(0.9375rem, 0.82rem + 0.2vw, 1.0625rem);
+  --size-text: clamp(1.0625rem, 0.9rem + 0.25vw, 1.25rem);
+  --size-lead: clamp(1.1875rem, 0.95rem + 0.37vw, 1.4375rem);
+  --size-title: clamp(1.625rem, 1.15rem + 1.35vw, 2.875rem);
+  --size-display: clamp(1.6875rem, 0.75rem + 2.4vw, 3.875rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171d20;
+    --sunk: #20282c;
+    --ink: #e7ecee;
+    --muted: #a6b2b7;
+    --rule: #48555b;
+
+    --house-rules: #bd8a32;
+    --cut-to-us: #7d2a41;
+    --cue-us-in: #bd7c65;
+    --hollow-elm: #6f8793;
+
+    --square-light: #a9b6bb;
+    --square-dark: #5d7079;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--size-text) / 1.55 'Literata Variable', 'Literata Fallback', Georgia, serif;
+  -webkit-text-size-adjust: 97.9%;
+  text-size-adjust: 97.9%;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+strong,
+dt {
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+[data-project] {
+  --on-field: #11181b;
+}
+
+[data-project='house-rules'] {
+  --field: var(--house-rules);
+}
+
+[data-project='cut-to-us'] {
+  --field: var(--cut-to-us);
+  --on-field: #fbf1f3;
+}
+
+[data-project='cue-us-in'] {
+  --field: var(--cue-us-in);
+}
+
+[data-project='hollow-elm'] {
+  --field: var(--hollow-elm);
+}
+
+/* The 3:5 division. Both columns bring their own margins, so a coloured field can reach the edge. */
+.split {
+  display: grid;
+}
+
+.split > * {
+  min-width: 0;
+  padding-inline: var(--margin);
+}
+
+.title {
+  font-size: var(--size-title);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.display {
+  font-size: var(--size-display);
+  line-height: 1.17;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.aside {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+
+/* Tall enough to be tapped without a visible box. */
+.links > * {
+  padding-block: 0.55rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 30rem) {
+  html {
+    scroll-padding-top: var(--header);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+  }
+}

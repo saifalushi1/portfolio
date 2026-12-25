@@ -1,0 +1,31 @@
+---
+import { profile } from '../../content/index.ts';
+import ProfileLinks from './ProfileLinks.astro';
+---
+
+<section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="visually-hidden">Contact</h2>
+  <p class="display"><strong>Write to me at</strong>{' '}<a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+  <ProfileLinks />
+  <p class="colophon">
+    This page is set the way chess books are: the main line in bold, the analysis in regular.
+  </p>
+</section>
+
+<style>
+  section {
+    padding: var(--section) var(--margin) var(--margin);
+    border-top: 1px solid var(--ink);
+  }
+
+  .display a {
+    display: inline-block;
+    text-decoration-thickness: 2px;
+  }
+
+  .colophon {
+    margin-top: var(--section);
+    color: var(--muted);
+    font-size: var(--size-small);
+  }
+</style>
