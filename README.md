@@ -38,7 +38,6 @@ Screenshots are in `public/shots/`, and the résumé is `public/resume.pdf`.
 ## Before you publish
 
 - **Push House Rules, Cue Us In and Hollow Elm first.** The pages describe the versions on this computer and link to GitHub. On 24 December 2026, GitHub had House Rules without its calls, Cue Us In without the recovery after a dropped connection, and the old Hollow Elm.
-- **Check the domain.** On that day `safesushi.com` led to a page that sells domains, and Netlify served the site at `saifsushi.com`. If the first one is not yours, change `siteUrl` in `site.config.ts`.
 - **Look at the résumé.** `public/resume.pdf` shows your phone number, and everything in `public/` can be found by anyone. Replace it with an export without the number if you do not want that.
 
 ## Publish
