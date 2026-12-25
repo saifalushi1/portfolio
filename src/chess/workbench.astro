@@ -1,0 +1,61 @@
+---
+import Still from './Still.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess workbench</title>
+  </head>
+  <body>
+    <p>
+      <button type="button" id="theme">Change theme</button>
+      <button type="button" id="size">Change size</button>
+      <button type="button" id="remount">Dispose and mount again</button>
+    </p>
+    <div id="chess"></div>
+    <Still theme="light" sizes="420px" />
+    <Still theme="dark" sizes="420px" />
+
+    <style is:global>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+
+      #chess {
+        width: 420px;
+        max-width: 100%;
+      }
+
+      #chess.large {
+        width: min(100%, 1200px);
+      }
+    </style>
+
+    <script>
+      import { mountChess, type ChessOptions } from './index.ts';
+
+      const element = document.querySelector<HTMLElement>('#chess')!;
+      const options: ChessOptions = { theme: 'light', size: 'compact' };
+      let game = await mountChess(element, options);
+
+      document.querySelector('#theme')!.addEventListener('click', () => {
+        options.theme = options.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = options.theme;
+        game.setTheme(options.theme);
+      });
+      document.querySelector('#size')!.addEventListener('click', () => {
+        options.size = options.size === 'compact' ? 'large' : 'compact';
+        element.classList.toggle('large', options.size === 'large');
+        game.setSize(options.size);
+      });
+      document.querySelector('#remount')!.addEventListener('click', async () => {
+        game.dispose();
+        game = await mountChess(element, options);
+      });
+    </script>
+  </body>
+</html>

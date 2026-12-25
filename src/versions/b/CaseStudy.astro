@@ -1,0 +1,63 @@
+---
+import { Code } from 'astro:components';
+import type { CaseStudyProps } from '../../shared/contract.ts';
+import Rich from '../../shared/Rich.astro';
+import Shot from '../../shared/Shot.astro';
+import { projectStructuredData } from '../../shared/structured-data.ts';
+import Layout from './Layout.astro';
+
+type Props = CaseStudyProps;
+
+const { base, project } = Astro.props;
+const { caseStudy, cover, slug } = project;
+---
+
+<Layout
+  base={base}
+  title={`${project.name}, a project by Saif Alushi`}
+  description={project.summary}
+  structuredData={projectStructuredData(Astro.site!, project)}
+>
+  <h1>{project.name}</h1>
+  <p>{caseStudy.intro}</p>
+  <Shot name={`${slug}-${cover.view}`} alt={cover.alt} sizes="100vw" priority />
+  <dl>
+    {
+      caseStudy.facts.map(({ label, value }) => (
+        <>
+          <dt>{label}</dt>
+          <dd><Rich text={value} /></dd>
+        </>
+      ))
+    }
+  </dl>
+  {
+    caseStudy.sections.map(({ id, heading, blocks }) => (
+      <section id={id}>
+        <h2>{heading}</h2>
+        {blocks.map((block) => {
+          switch (block.type) {
+            case 'text':
+              return <p><Rich text={block.text} /></p>;
+            case 'list':
+              return <ul>{block.items.map((item) => <li><Rich text={item} /></li>)}</ul>;
+            case 'code':
+              return (
+                <figure>
+                  <Code code={block.code} lang={block.lang} themes={{ light: 'github-light', dark: 'github-dark' }} />
+                  <figcaption><Rich text={block.caption} /></figcaption>
+                </figure>
+              );
+            case 'shot':
+              return (
+                <figure>
+                  <Shot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} sizes="100vw" />
+                  <figcaption>{block.shot.caption}</figcaption>
+                </figure>
+              );
+          }
+        })}
+      </section>
+    ))
+  }
+</Layout>

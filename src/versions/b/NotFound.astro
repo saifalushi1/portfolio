@@ -1,0 +1,14 @@
+---
+import type { NotFoundProps } from '../../shared/contract.ts';
+import Layout from './Layout.astro';
+
+type Props = NotFoundProps;
+
+const { base } = Astro.props;
+---
+
+<Layout base={base} title="Page not found" description="There is no page at this address." noindex>
+  <h1>Page not found</h1>
+  <p>There is no page at this address.</p>
+  <p><a href={base}>Go to the home page</a></p>
+</Layout>

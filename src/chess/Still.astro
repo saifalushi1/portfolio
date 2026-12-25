@@ -1,0 +1,13 @@
+---
+import Shot from '../shared/Shot.astro';
+import type { ChessTheme } from './contract.ts';
+
+interface Props {
+  theme: ChessTheme;
+  sizes: string;
+}
+
+const { theme, sizes } = Astro.props;
+---
+
+<Shot name={`chess-still-${theme}`} alt="A Staunton chess set on its board, ready for a new game." sizes={sizes} />

@@ -1,0 +1,40 @@
+---
+import type { ComponentProps } from 'astro/types';
+import { profile } from '../../content/index.ts';
+import BaseHead from '../../shared/BaseHead.astro';
+import type { Base } from '../../shared/routes.ts';
+
+interface Props extends Omit<ComponentProps<typeof BaseHead>, 'themeColor'> {
+  base: Base;
+}
+
+const { base, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...head} themeColor={{ light: '#ffffff', dark: '#111111' }} />
+  </head>
+  <body>
+    <header>
+      <a href={base}>{profile.name}</a>
+      <nav aria-label="Main">
+        <a href={`${base}#work`}>Work</a>
+        <a href={`${base}#experience`}>Experience</a>
+        <a href={`${base}#about`}>About</a>
+        <a href={`${base}#contact`}>Contact</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import Still from '../../chess/Still.astro';
+---
+
+<section aria-labelledby="chess-heading">
+  <h2 id="chess-heading">Chess against the computer</h2>
+  <div data-chess-still><Still theme="dark" sizes="420px" /></div>
+  <div data-chess-board></div>
+</section>
+
+<script>
+  const board = document.querySelector<HTMLElement>('[data-chess-board]')!;
+  const still = document.querySelector<HTMLElement>('[data-chess-still]')!;
+
+  const nearby = new IntersectionObserver(
+    async ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      nearby.disconnect();
+      const { mountChess } = await import('../../chess/index.ts');
+      await mountChess(board, { theme: 'dark', size: 'compact' });
+      still.hidden = true;
+    },
+    { rootMargin: '300px' },
+  );
+  nearby.observe(board);
+</script>
