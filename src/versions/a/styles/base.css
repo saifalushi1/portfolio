@@ -211,8 +211,15 @@ code {
     padding-top: var(--header-height);
   }
 
+  /* The lower rows slide over the navigation, which belongs to the light field of the first one. */
   .row {
+    position: relative;
+    z-index: 3;
     grid-column: 1 / -1;
+  }
+
+  .row section {
+    scroll-margin-top: calc(-0.5rem - var(--header-height));
   }
 }
 
