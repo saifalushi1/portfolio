@@ -40,7 +40,7 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
   </div>
   <figure class="picture">
     {!open && <div class="ground" style={moves('ground')} />}
-    <Screenshot name={`${slug}-${cover.view}`} alt={cover.alt} priority={priority} transitionName={`shot-${slug}`} />
+    <Screenshot name={`${slug}-${cover.view}`} alt={cover.alt} priority={priority} style={moves('shot')} />
     <figcaption>{cover.caption}</figcaption>
   </figure>
 </article>
