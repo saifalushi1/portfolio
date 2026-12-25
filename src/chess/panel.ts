@@ -58,7 +58,8 @@ export class Panel {
   }
 
   setCanTakeBack(can: boolean): void {
-    // A button that is switched off loses the focus, which would throw a keyboard user off the game.
+    // A button that goes away loses the focus, which would throw a keyboard user off the game.
+    this.takeBackButton.hidden = !can && document.activeElement !== this.takeBackButton;
     this.takeBackButton.ariaDisabled = String(!can);
   }
 
@@ -69,6 +70,10 @@ export class Panel {
       rows.push(make('li', {}, ...pair));
     }
     this.moves.replaceChildren(...rows);
+    this.showLatestMove();
+  }
+
+  showLatestMove(): void {
     this.moves.scrollTop = this.moves.scrollHeight;
   }
 

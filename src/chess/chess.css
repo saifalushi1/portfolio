@@ -99,6 +99,10 @@
   cursor: pointer;
 }
 
+.chess [hidden] {
+  display: none;
+}
+
 .chess button:hover {
   border-color: currentColor;
 }

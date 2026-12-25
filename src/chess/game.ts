@@ -57,6 +57,11 @@ export class Game {
     return !this.chess.isGameOver() && this.turn === this.side;
   }
 
+  /** Whether the computer has to move. Never once the game is over. */
+  get isComputersTurn(): boolean {
+    return !this.chess.isGameOver() && this.turn !== this.side;
+  }
+
   get inCheck(): boolean {
     return this.chess.inCheck();
   }
@@ -116,8 +121,22 @@ export class Game {
     return this.chess.moves({ square, verbose: true });
   }
 
+  /**
+   * The legal moves that a typed text can mean, such as `Nf3`, `exd5` or `e2e4`. There are several
+   * when a pawn reaches the last rank and the text does not say what it becomes.
+   */
+  meantBy(text: string): Move[] {
+    const typed = bare(text);
+    const legal = this.chess.moves({ verbose: true }).map((move) => ({ move, names: namesOf(move) }));
+    const exact = legal.filter(({ names }) => names.includes(typed));
+    const open = legal.filter(({ move, names }) => move.promotion && names.some((name) => name.slice(0, -1) === typed));
+    return (exact.length > 0 ? exact : open).map(({ move }) => move);
+  }
+
   /** Throws when the move is not legal. */
   play(move: { from: Square; to: Square; promotion?: PieceSymbol } | string): Move {
+    // chess.js reads this as passing the turn, which chess does not allow.
+    if (move === '--') throw new Error('Passing is not a move');
     return this.chess.move(move);
   }
 
@@ -132,6 +151,20 @@ export class Game {
     return undone;
   }
 }
+
+/** A move without the signs that people write or leave out, such as in `exd8=Q+` and `ed8q`. */
+const bare = (text: string) =>
+  text
+    .replaceAll(/[0o]/g, 'O')
+    .replaceAll(/[^a-hknqrA-Z1-8]/g, '')
+    .replace(/^[knqr]|[qrbn]$/g, (piece) => piece.toUpperCase());
+
+/** What a move may be called. People also say which piece they mean when only one can go there. */
+const namesOf = ({ san, lan, piece, from, to, promotion }: Move) => {
+  const end = to + (promotion ?? '');
+  const origins = [from, from.charAt(0), from.charAt(1)];
+  return [san, lan, ...origins.map((origin) => piece.toUpperCase() + origin + end)].map(bare);
+};
 
 /** What a move does to the pieces on the board. */
 export function toBoardMove(move: Move): BoardMove {

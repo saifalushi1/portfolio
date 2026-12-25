@@ -19,6 +19,9 @@ export const strengthNotes: Record<Strength, string> = {
   strong: 'Thinks as deep as it can for a second',
 };
 
+/** Shown with the still picture as well, so that nothing changes when the game takes its place. */
+export const OPENING_HINT = 'You play White. Click or tap a piece to move it.';
+
 const capitalised = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** A move in full words, for people who hear the game. */

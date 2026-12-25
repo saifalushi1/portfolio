@@ -8,7 +8,7 @@ import { Game, type Setup, toBoardMove } from './game.ts';
 import { COMPACT_ASPECT, CONTROLS_HEIGHT, LARGE_ASPECT } from './layout.ts';
 import { Panel } from './panel.ts';
 import { Squares } from './squares.ts';
-import { colorNames, describeEnding, describeMove, strengthNames } from './words.ts';
+import { OPENING_HINT, colorNames, describeEnding, describeMove, strengthNames } from './words.ts';
 import './chess.css';
 
 export type * from './contract.ts';
@@ -17,6 +17,7 @@ export type * from './contract.ts';
 const SHORTEST_THOUGHT = 450;
 const REBUILD_DELAY = 1200;
 const MOST_REBUILDS = 2;
+const STOPPED = 'The computer player stopped. Take back your move or start a new game.';
 
 export const mountChess: MountChess = async (element, { theme, size }) => {
   const app = new ChessApp(element, theme, size);
@@ -57,7 +58,8 @@ class ChessApp implements BoardInput {
     private size: ChessSize,
   ) {
     this.panel.onNewGame(() => ({ side: this.game.side, strength: this.game.strength }));
-    this.panel.root.addEventListener('keydown', (event) => this.onKey(event));
+    // On the document, because a click on the board leaves the focus outside the game.
+    document.addEventListener('keydown', (event) => this.onKey(event), { signal: this.ended.signal });
     this.panel.board.append(this.squares.element);
   }
 
@@ -77,7 +79,7 @@ class ChessApp implements BoardInput {
     root.style.removeProperty('position');
     root.style.removeProperty('visibility');
     root.style.removeProperty('width');
-    if (!this.game.isPlayersTurn) void this.answer();
+    void this.answer();
   }
 
   setTheme(theme: ChessTheme): void {
@@ -90,6 +92,7 @@ class ChessApp implements BoardInput {
     this.size = size;
     this.panel.root.dataset.size = size;
     this.view?.setSize(size);
+    this.panel.showLatestMove();
   }
 
   dispose(): void {
@@ -129,7 +132,7 @@ class ChessApp implements BoardInput {
 
   drop(squares: Square[]): void {
     const target = squares.findLast((square) => this.targets.has(square));
-    if (target) void this.playTo(target);
+    if (target) void this.playTo(this.selected!, target);
   }
 
   /** The own piece that is meant: one that can move, before one that only stands in front of it. */
@@ -148,13 +151,16 @@ class ChessApp implements BoardInput {
   private choose(square: Square | undefined): void {
     if (!this.mayMove) return;
     if (square && this.targets.has(square)) {
-      void this.playTo(square);
+      void this.playTo(this.selected!, square);
       return;
     }
     const isOwn = square !== undefined && this.game.pieceOn(square)?.color === this.game.side;
     this.selected = isOwn && square !== this.selected ? square : undefined;
-    if (this.selected && this.targets.size === 0) this.panel.setStatus('This piece has no legal move.');
-    else this.describe();
+    if (this.selected && this.targets.size === 0) {
+      const text = 'This piece has no legal move.';
+      this.panel.setStatus(text);
+      this.panel.announce(text);
+    } else this.describe();
     this.mark();
   }
 
@@ -171,8 +177,7 @@ class ChessApp implements BoardInput {
     );
   }
 
-  private async playTo(to: Square): Promise<void> {
-    const from = this.selected!;
+  private async playTo(from: Square, to: Square): Promise<void> {
     const { course } = this;
     const promotes = this.game.movesFrom(from).some((move) => move.to === to && move.isPromotion());
     const promotion = promotes ? await this.panel.askPromotion(this.game.side) : undefined;
@@ -185,13 +190,12 @@ class ChessApp implements BoardInput {
   }
 
   private playTyped(text: string): boolean {
-    if (!this.mayMove) return false;
-    try {
-      this.play(text);
-      return true;
-    } catch {
-      return false;
-    }
+    const [move, ...others] = this.mayMove ? this.game.meantBy(text) : [];
+    if (!move) return false;
+    // Several moves differ only in what the pawn becomes, which is then asked.
+    if (others.length > 0) void this.playTo(move.from, move.to);
+    else this.play(move.lan);
+    return true;
   }
 
   private play(move: Parameters<Game['play']>[0]): void {
@@ -200,11 +204,12 @@ class ChessApp implements BoardInput {
     this.animate((view) => view.play(toBoardMove(played)));
     this.refresh();
     this.panel.announce(this.game.ending ? describeEnding(this.game.ending, this.game.side) : describeMove(played));
-    if (!this.game.ending) void this.answer();
+    void this.answer();
   }
 
-  /** Lets the computer move. */
+  /** Lets the computer move if it is its turn. */
   private async answer(): Promise<void> {
+    if (!this.game.isComputersTurn) return;
     const course = ++this.course;
     this.thinking = true;
     this.broken = false;
@@ -235,6 +240,7 @@ class ChessApp implements BoardInput {
       this.thinking = false;
       this.broken = true;
       this.describe();
+      this.panel.announce(STOPPED);
       return;
     }
     this.thinking = false;
@@ -264,7 +270,7 @@ class ChessApp implements BoardInput {
     this.panel.announce(
       `New game. You play ${colorNames[setup.side]}. Strength: ${strengthNames[setup.strength]}.`,
     );
-    if (!this.game.isPlayersTurn) void this.answer();
+    void this.answer();
   }
 
   /** Ends whatever is going on: a search, a movement, a question. */
@@ -302,12 +308,12 @@ class ChessApp implements BoardInput {
   }
 
   private describe(answer?: string): void {
-    const { ending, side, inCheck, strength, notation } = this.game;
+    const { ending, side, inCheck, notation } = this.game;
     let text: string;
-    if (this.broken) text = 'The computer player stopped. Take back your move or start a new game.';
+    if (this.broken) text = STOPPED;
     else if (ending) text = describeEnding(ending, side);
     else if (this.thinking) text = 'The computer is thinking.';
-    else if (notation.length === 0) text = `You play ${colorNames[side]}. Strength: ${strengthNames[strength]}.`;
+    else if (notation.length === 0) text = OPENING_HINT;
     else {
       const last = answer ?? notation.at(-1);
       text = `The computer played ${last}. ${inCheck ? 'You are in check.' : 'Your turn.'}`;
@@ -332,18 +338,16 @@ class ChessApp implements BoardInput {
 
   private async build(): Promise<void> {
     let view: BoardView | undefined;
-    if (hasWebGL()) {
-      try {
-        const { createScene } = await import('./scene/index.ts');
-        view = await createScene(
-          this.panel.board,
-          { theme: this.theme, size: this.size, side: this.game.side, input: this, onLost: () => this.onLost() },
-          this.ended.signal,
-        );
-      } catch (error) {
-        this.ended.signal.throwIfAborted();
-        console.warn('The 3D board is not available, so the flat one is used.', error);
-      }
+    try {
+      const { createScene } = await import('./scene/index.ts');
+      view = await createScene(
+        this.panel.board,
+        { theme: this.theme, size: this.size, side: this.game.side, input: this, onLost: () => this.onLost() },
+        this.ended.signal,
+      );
+    } catch (error) {
+      this.ended.signal.throwIfAborted();
+      console.warn('The 3D board is not available, so the flat one is used.', error);
     }
     this.use(view ?? this.flatBoard());
   }
@@ -372,12 +376,6 @@ class ChessApp implements BoardInput {
       if (!this.ended.signal.aborted) void this.build().catch(() => undefined);
     }, REBUILD_DELAY);
   }
-}
-
-function hasWebGL(): boolean {
-  const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-  context?.getExtension('WEBGL_lose_context')?.loseContext();
-  return context !== null;
 }
 
 /** Waits until the browser has drawn once, but not for ever in a tab that nobody looks at. */

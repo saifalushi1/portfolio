@@ -78,3 +78,51 @@ test('every way to end is told apart', () => {
   assert.deepEqual(new Game(white, [...there, ...there]).ending, { kind: 'repetition' });
   assert.equal(new Game(white, there).ending, undefined);
 });
+
+test('a game that is over stays over when it is opened again', () => {
+  const there = ['g1f3', 'g8f6', 'f3g1', 'f6g8'];
+  const finished = {
+    'mate by the visitor': new Game(black, ['f2f3', 'e7e5', 'g2g4', 'd8h4']),
+    'mate by the computer': new Game(white, ['f2f3', 'e7e5', 'g2g4', 'd8h4']),
+    stalemate: new Game(white, [
+      ...['e2e3', 'a7a5', 'd1h5', 'a8a6', 'h5a5', 'h7h5', 'h2h4', 'a6h6', 'a5c7', 'f7f6'],
+      ...['c7d7', 'e8f7', 'd7b7', 'd8d3', 'b7b8', 'd3h7', 'b8c8', 'f7g6', 'c8e6'],
+    ]),
+    repetition: new Game(black, [...there, ...there]),
+  };
+  for (const [name, game] of Object.entries(finished)) {
+    game.save();
+    const restored = Game.restore();
+    assert.deepEqual(restored.notation, game.notation, name);
+    assert.ok(restored.ending, name);
+    assert.equal(restored.isComputersTurn, false, name);
+    assert.equal(restored.isPlayersTurn, false, name);
+  }
+  assert.equal(new Game(white, ['e2e4']).isComputersTurn, true);
+  assert.equal(new Game(black).isComputersTurn, true);
+});
+
+test('typed moves are read in the ways people write them', () => {
+  const meant = (moves: string[], text: string) => new Game(white, moves).meantBy(text).map(({ san }) => san);
+  for (const text of ['Nf3', 'nf3', 'g1f3', 'g1-f3', 'Ngf3', 'N1f3', 'Ng1-f3']) assert.deepEqual(meant([], text), ['Nf3'], text);
+  for (const text of ['exd5', 'ed5', 'e4d5', 'e4xd5']) assert.deepEqual(meant(['e2e4', 'd7d5'], text), ['exd5'], text);
+  for (const text of ['Bb5', 'Bfb5', 'Bf1-b5']) assert.deepEqual(meant(['e2e4', 'e7e5'], text), ['Bb5'], text);
+  const castles = ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'];
+  for (const text of ['O-O', '0-0', 'o-o', 'e1g1']) assert.deepEqual(meant(castles, text), ['O-O'], text);
+  for (const text of ['', '--', '-', 'e5', 'Zz9', 'O-O', 'Nd2', 'a8a8']) assert.deepEqual(meant([], text), [], text);
+});
+
+test('a typed promotion without a piece leaves the choice open', () => {
+  const moves = ['a2a4', 'b7b5', 'a4b5', 'a7a6', 'b5a6', 'c8b7', 'a6b7', 'b8c6'];
+  const meant = (text: string) => new Game(white, moves).meantBy(text).map(({ san }) => san);
+  const all = ['bxa8=B', 'bxa8=N', 'bxa8=Q', 'bxa8=R'];
+  assert.deepEqual(meant('b7a8').toSorted(), all);
+  assert.deepEqual(meant('bxa8').toSorted(), all);
+  for (const text of ['bxa8=Q', 'bxa8q', 'b7a8q', 'ba8Q']) assert.deepEqual(meant(text), ['bxa8=Q'], text);
+});
+
+test('nobody can pass', () => {
+  const game = new Game(white, ['e2e4', 'd7d5']);
+  assert.throws(() => game.play('--'));
+  assert.deepEqual(game.notation, ['e4', 'd5']);
+});
