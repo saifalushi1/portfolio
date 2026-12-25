@@ -48,7 +48,7 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
   {
     caseStudy.sections.map(({ id, heading, blocks }) => (
       <section id={id} class="split" aria-labelledby={`${id}-heading`}>
-        <h2 id={`${id}-heading`} class="title">{heading}</h2>
+        <h2 id={`${id}-heading`} class="title heading">{heading}</h2>
         <div class="blocks">
           {blocks.map((block) => {
             switch (block.type) {
@@ -81,15 +81,18 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
     ))
   }
 
-  <nav class="others" aria-label="Other projects">
-    {
-      others.map((other) => (
-        <a href={caseStudyPath(base, other.slug)} data-project={other.slug}>
-          <strong class="title">{other.name}</strong>
-          <span>{other.summary}</span>
-        </a>
-      ))
-    }
+  <nav aria-labelledby="more-heading">
+    <h2 id="more-heading" class="title">More projects</h2>
+    <ul class="others">
+      {
+        others.map((other) => (
+          <li data-project={other.slug}>
+            <a class="title" href={caseStudyPath(base, other.slug)}>{other.name}</a>
+            <p>{other.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
   <Contact />
 </Layout>
@@ -117,7 +120,7 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
   }
 
   section {
-    row-gap: 1rem;
+    row-gap: 1.35rem;
     padding-block: calc(var(--section) * 0.75) var(--section);
     border-top: 1px solid var(--ink);
   }
@@ -187,35 +190,50 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
     color: inherit;
   }
 
+  #more-heading {
+    padding: var(--margin);
+    border-top: 1px solid var(--ink);
+  }
+
   .others {
     display: grid;
   }
 
-  .others a {
-    display: block;
-    padding: var(--section) var(--margin);
+  .others li {
+    position: relative;
+    padding: var(--margin) var(--margin) var(--section);
     background: var(--field);
     color: var(--on-field);
-    text-decoration: none;
   }
 
-  .others a:hover strong {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
+  .others a {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+  }
+
+  /* The whole field can be clicked. */
+  .others a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .others li:hover a {
+    text-decoration-thickness: 4px;
   }
 
   .others a:focus-visible {
+    outline: none;
+  }
+
+  .others a:focus-visible::after {
+    outline: 3px solid currentColor;
     outline-offset: -0.75rem;
   }
 
-  .others strong {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .others span {
-    display: block;
+  .others p {
     max-width: 32em;
+    margin-top: 0.5rem;
   }
 
   @media (min-width: 44rem) {
@@ -229,16 +247,4 @@ const others = projects.filter((other) => other.caseStudy && other.slug !== slug
     }
   }
 
-  @media (min-width: 64rem) {
-    section {
-      row-gap: 0;
-    }
-
-    section > h2 {
-      position: sticky;
-      top: calc(var(--header) + 1.5rem);
-      align-self: start;
-      margin-top: -0.35rem;
-    }
-  }
 </style>
