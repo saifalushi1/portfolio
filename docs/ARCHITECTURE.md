@@ -46,6 +46,8 @@ Rules for both:
 
 `<Shot name="house-rules-table" alt="..." sizes="..." />` finds every file in `public/shots/` called `<name>-<width>.<ext>`, where the extension is `avif`, `webp`, `jpg` or `png`. It writes a `<picture>` with real dimensions, so nothing moves while it loads. AVIF, WebP and one fallback in the same widths are expected. Set `priority` on the one picture that is visible first.
 
+A whole desktop screen is too small to read on a phone. If there is a square cut called `<name>-phone-<width>.<ext>`, windows under 704 px show that instead.
+
 For a project the name is `<slug>-<view>`, and `cover.view` in `src/content/projects.ts` names the main view. The portrait is `saif-portrait`. While files are missing, a grey box stands in and `npm test` fails.
 
 `npm run images` rebuilds the icon sizes, `public/og.png` and the portrait from `public/favicon.svg` and `src/assets/`.

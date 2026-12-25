@@ -11,9 +11,9 @@ await sharp(favicon, { density: 864 })
 
 await sharp('src/assets/og.svg').png({ palette: true }).toFile('public/og.png');
 
-// The photo has a thin dark frame, which the crop removes.
-const portrait = sharp('src/assets/portrait.jpg').extract({ left: 6, top: 6, width: 834, height: 834 });
-for (const width of [200, 400, 800]) {
+// Head and shoulders. The photo has 540 pixels for that, so there is no larger size.
+const portrait = sharp('src/assets/portrait.jpg').extract({ left: 170, top: 14, width: 540, height: 540 });
+for (const width of [200, 400, 540]) {
   const resized = portrait.clone().resize(width);
   const file = `public/shots/saif-portrait-${width}`;
   await resized.clone().avif({ quality: 60 }).toFile(`${file}.avif`);

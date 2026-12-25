@@ -89,7 +89,7 @@ export const houseRules: CaseStudy = {
           type: 'shot',
           shot: {
             view: 'lobby',
-            alt: 'The lobby for the card game Tarneeb. Four players sit at a table in a forest clearing, with the list of games on the left and switches for the rules on the right.',
+            alt: 'The lobby for the card game Tarneeb. Four players sit at a table in a forest clearing, and the names below it show who is ready.',
             caption: 'The lobby. The host picks a game on the left and sets its rules on the right.',
           },
         },
@@ -142,8 +142,8 @@ for (const level of levels) {
           type: 'shot',
           shot: {
             view: 'tabletop',
-            alt: 'Five players around a grid map in a stone dungeon, with controls for attacks, spells and dice below it and a panel for the call on the right.',
-            caption: 'The call panel stays beside every game. This one is a small dungeon adventure.',
+            alt: 'Five players around a grid map in a stone dungeon, with controls for attacks, spells and dice below it. On the right are the cameras of all five.',
+            caption: 'Five people on a call during a small dungeon adventure. The people on camera are drawn samples.',
           },
         },
         {

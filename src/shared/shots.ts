@@ -1,4 +1,4 @@
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -32,8 +32,11 @@ export async function findShot(name: string): Promise<Shot | undefined> {
   const largest = files.at(-1);
   if (!largest) return undefined;
 
-  const { width, height } = await sharp(path.join(folder, path.basename(largest.src))).metadata();
+  // Read by Node, because sharp keeps a file open that it reads itself, and then nobody can replace the picture.
+  const { width, height } = await sharp(await readFile(path.join(folder, path.basename(largest.src)))).metadata();
   return { files, width, height };
 }
 
 export const srcset = (files: ShotFile[]) => files.map(({ src, width }) => `${src} ${width}w`).join(', ');
+
+export const mimeType = (format: ShotFormat) => `image/${format === 'jpg' ? 'jpeg' : format}`;

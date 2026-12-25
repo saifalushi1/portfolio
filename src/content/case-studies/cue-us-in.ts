@@ -6,7 +6,7 @@ export const cueUsIn: CaseStudy = {
   facts: [
     { label: 'Media', value: 'Browser to browser over WebRTC, encrypted, or through a TURN relay if one is set up' },
     { label: 'Server', value: 'Express and Socket.IO, for the page, the connection setup and the chat' },
-    { label: 'Picture', value: '720p, 1080p or 1440p at 30 or 60 frames per second' },
+    { label: 'Picture', value: 'Up to 720p, 1080p or 1440p, with a target of 30 or 60 frames per second' },
     { label: 'Works best in', value: 'Chrome or Edge on a desktop for the host' },
   ],
   sections: [

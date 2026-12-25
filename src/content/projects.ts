@@ -17,8 +17,8 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'Node.js', 'WebSockets', 'WebRTC', 'Three.js', 'Vite'],
     cover: {
       view: 'table',
-      alt: 'A House Rules game in progress, with players seated around a low-poly 3D table.',
-      caption: 'A game in progress at the 3D table.',
+      alt: 'Six low-poly players around a poker table in a bar. Below them are the shared cards, the pot of 600 chips and the player’s own hand.',
+      caption: 'Poker, on the river, with six players.',
     },
     // The default branch on GitHub is an older copy; `master` holds the current game.
     source: { access: 'public', href: 'https://github.com/saifalushi1/House-Rules/tree/master' },
@@ -36,8 +36,8 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'React', 'Netlify Functions', 'Netlify Blobs', 'Express', 'Vitest'],
     cover: {
       view: 'watchlist',
-      alt: 'The Cut to Us watch list: film and show posters under a row of search and filter controls.',
-      caption: 'The shared watch list, with sample titles.',
+      alt: 'The Cut to Us watch list: a row of film and show posters with their titles, years and genres.',
+      caption: 'The shared watch list. The titles and posters are samples.',
     },
     source: { access: 'private' },
     caseStudy: cutToUs,
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'React', 'WebRTC', 'Socket.IO', 'Express', 'Web Audio'],
     cover: {
       view: 'room',
-      alt: 'The Cue Us In room: a film on the main screen, with both cameras and the chat beside it.',
+      alt: 'The Cue Us In room: a film of a lighthouse at dusk, with the sound controls and the cameras of both people below it.',
       caption: 'The room during a film. The film and the two people are computer-drawn samples.',
     },
     source: { access: 'public', href: 'https://github.com/saifalushi1/Cue-us-in' },
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     summary:
       'A first-person horror investigation in the browser: search a farmhouse for a missing woman, and stay out of its owner’s way.',
     challenge:
-      'The enemy hunts by sound, so running, opening doors and a ringing phone all carry a risk. Clues arrive as messages and evidence on an in-game phone, and some of the messages are not from the person they claim to be from.',
+      'The owner hunts by sound, so the house has to carry sound the way a house does. It is a map of rooms joined by doors, and every noise takes the shortest way to her ear. A closed door swallows part of it, and only the loudest noises pass through a wall, so a door shut in time can hide a footstep. What the player hears is worked out in the same way.',
     technologies: ['TypeScript', 'Three.js', 'Vite'],
     cover: {
       view: 'main',

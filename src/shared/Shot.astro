@@ -1,6 +1,9 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { findShot, srcset } from './shots.ts';
+import { findShot, mimeType, srcset, type ShotFormat } from './shots.ts';
+
+/** Below this width a picture named `<name>-phone` takes over: a square cut, because a whole screen is too small to read. */
+const phone = '(max-width: 43.99rem)';
 
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'alt' | 'sizes'> {
   /** File name in public/shots without the width and extension, such as `house-rules-table`. */
@@ -13,10 +16,10 @@ interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'alt' | '
 }
 
 const { name, alt, sizes, priority = false, ...rest } = Astro.props;
-const shot = await findShot(name);
+const [shot, phoneShot] = await Promise.all([findShot(name), findShot(`${name}-phone`)]);
 
-const ofFormat = (format: string) => shot?.files.filter((file) => file.format === format) ?? [];
-const sources = ['avif', 'webp'].map((format) => ({ format, files: ofFormat(format) }));
+const ofFormat = (format: ShotFormat, { files } = shot ?? { files: [] }) => files.filter((file) => file.format === format);
+const modern: ShotFormat[] = ['avif', 'webp'];
 const fallback = [ofFormat('jpg'), ofFormat('png'), ofFormat('webp')].find((files) => files.length > 0) ?? [];
 const defaultFile = fallback.findLast(({ width }) => width <= 1280) ?? fallback[0];
 
@@ -26,9 +29,22 @@ if (!defaultFile) console.warn(`[shots] public/shots has no usable files for "${
 {
   shot && defaultFile ? (
     <picture>
-      {sources.map(
-        ({ format, files }) =>
-          files.length > 0 && <source type={`image/${format}`} srcset={srcset(files)} sizes={sizes} />,
+      {phoneShot &&
+        [...modern, 'jpg' as const].map((format) => (
+          <source
+            media={phone}
+            type={mimeType(format)}
+            srcset={srcset(ofFormat(format, phoneShot))}
+            sizes="100vw"
+            width={phoneShot.width}
+            height={phoneShot.height}
+          />
+        ))}
+      {modern.map(
+        (format) =>
+          ofFormat(format).length > 0 && (
+            <source type={mimeType(format)} srcset={srcset(ofFormat(format))} sizes={sizes} />
+          ),
       )}
       <img
         src={defaultFile.src}
