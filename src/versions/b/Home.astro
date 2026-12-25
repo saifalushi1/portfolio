@@ -23,10 +23,21 @@ const { base } = Astro.props;
   structuredData={homeStructuredData(Astro.site!)}
 >
   <div class="intro">
-    <div class="display">
+    <div class="who">
       <h1>{profile.name}, {profile.role} in {profile.location}.</h1>{' '}
       <p>{profile.intro}</p>
     </div>
+    <nav aria-label="Latest projects">
+      Latest projects:{' '}
+      {
+        projects.map(({ slug, name }, index) => (
+          <>
+            {index > 0 && ', '}
+            <a href={`#${slug}`}>{name}</a>
+          </>
+        ))
+      }
+    </nav>
     <ProfileLinks withEmail />
   </div>
 
@@ -45,10 +56,29 @@ const { base } = Astro.props;
     padding: clamp(0.75rem, 1.6vw, 2.5rem) var(--margin) clamp(1.25rem, 2.2vw, 3rem);
   }
 
+  .who {
+    max-width: 38em;
+    font-size: clamp(1.5rem, 0.9rem + 1.6vw, 3.375rem);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
   /* One running text: the bold sentence says who, the regular one says what. */
   h1,
   p {
     display: inline;
     font-size: inherit;
+  }
+
+  nav {
+    margin-top: clamp(0.5rem, 0.7vw, 1rem);
+    font-size: var(--size-lead);
+    line-height: 1.7;
+  }
+
+  nav a {
+    font-weight: 700;
+    white-space: nowrap;
   }
 </style>
