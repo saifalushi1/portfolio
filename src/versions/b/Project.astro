@@ -20,7 +20,7 @@ const Heading = open ? 'h1' : 'h3';
 const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
 ---
 
-<article class:list={['split', { open }]} data-project={slug}>
+<article id={open ? undefined : slug} class:list={['split', { open }]} data-project={slug}>
   {open && <div class="ground" style={moves('ground')} />}
   <div class="text" style={moves('text')}>
     <div>
@@ -33,12 +33,12 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
         <p class="technologies">{technologies.join(', ')}</p>
         <p class="links">
           {!open && caseStudy && <a href={caseStudyPath(base, slug)}>How {name} works</a>}
-          {source.access === 'public' ? <a href={source.href}>Code on GitHub</a> : <span>Private repository</span>}
+          {source.access === 'public' ? <a href={source.href}>Code on GitHub<span class="visually-hidden">, {name}</span></a> : <span>Private repository</span>}
         </p>
       </div>
     </div>
   </div>
-  <div class="picture">
+  <figure class="picture">
     {!open && <div class="ground" style={moves('ground')} />}
     <Shot
       name={`${slug}-${cover.view}`}
@@ -47,7 +47,8 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
       priority={priority}
       style={moves('shot')}
     />
-  </div>
+    <figcaption>{cover.caption}</figcaption>
+  </figure>
 </article>
 
 <style>
@@ -79,6 +80,13 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
     position: relative;
     width: 100%;
     max-width: 80rem;
+  }
+
+  figcaption {
+    position: relative;
+    margin-block: 0.7rem -0.5rem;
+    color: var(--on-field);
+    font-size: var(--size-small);
   }
 
   .text {
@@ -146,15 +154,8 @@ const moves = (part: string) => `view-transition-name: ${part}-${slug}`;
     }
 
     .text {
-      align-content: space-between;
-      grid-template-rows: auto 1fr;
+      align-content: start;
       padding-block: calc(var(--margin) - 0.35rem) var(--margin);
-    }
-
-    .analysis {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
   }
 </style>
