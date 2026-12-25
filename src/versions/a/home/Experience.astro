@@ -7,8 +7,8 @@ import { formatPeriod } from '../../../shared/dates.ts';
   <section id="experience" class="jobs field-light" aria-labelledby="experience-heading">
     <h2 id="experience-heading">Experience</h2>
     {
-      employers.map(({ name, location, roles }) => (
-        <article>
+      employers.map(({ name, location, roles, beforeSoftware }) => (
+        <article class:list={{ beforeSoftware }}>
           <header>
             <h3>{name}</h3>
             <p>{location}</p>
@@ -31,32 +31,34 @@ import { formatPeriod } from '../../../shared/dates.ts';
   </section>
 
   <div class="background field-dark">
-    <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
-      <dl>
-        {
-          skillGroups.map(({ label, skills }) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{skills.join(', ')}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-    <section aria-labelledby="education-heading">
-      <h2 id="education-heading">Education</h2>
-      <dl>
-        {
-          education.map(({ school, credential, location }) => (
-            <div>
-              <dt>{credential}</dt>
-              <dd>{school}, {location}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
+    <div>
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <dl>
+          {
+            skillGroups.map(({ label, skills }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{skills.join(', ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <dl>
+          {
+            education.map(({ school, credential, location }) => (
+              <div>
+                <dt>{credential}</dt>
+                <dd>{school}, {location}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
   </div>
 </div>
 
@@ -147,7 +149,7 @@ import { formatPeriod } from '../../../shared/dates.ts';
     font-size: 2.25rem;
   }
 
-  .background section + section {
+  section + section {
     margin-top: 3.5rem;
   }
 
@@ -166,7 +168,18 @@ import { formatPeriod } from '../../../shared/dates.ts';
   }
 
   @media (min-width: 40rem) {
-    article {
+    .jobs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+
+    .jobs h2,
+    article:not(.beforeSoftware) {
+      grid-column: 1 / -1;
+    }
+
+    article:not(.beforeSoftware) {
       display: grid;
       grid-template-columns: 2fr 5fr;
       column-gap: 2rem;
@@ -195,8 +208,16 @@ import { formatPeriod } from '../../../shared/dates.ts';
       padding: 5rem var(--side-gutter) 5.5rem;
     }
 
-    .background > section {
+    /* Stays beside the jobs, if the window is high enough to show all of it. */
+    .background > div {
       max-width: 27rem;
+    }
+
+    @media (min-height: 50rem) {
+      .background > div {
+        position: sticky;
+        top: calc(var(--header-height) + 1.5rem);
+      }
     }
   }
 </style>

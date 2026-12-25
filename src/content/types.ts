@@ -35,6 +35,8 @@ export interface Employer {
   location: string;
   /** Newest first. */
   roles: Role[];
+  /** Work before software. It may be shown in less room. */
+  beforeSoftware?: boolean;
 }
 
 export interface Education {

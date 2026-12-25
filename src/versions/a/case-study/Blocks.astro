@@ -30,7 +30,7 @@ const { slug, blocks } = Astro.props;
       case 'shot':
         return (
           <figure>
-            <Shot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} sizes={sizes.wide} />
+            <Shot name={`${slug}-${block.shot.view}`} alt={block.shot.alt} sizes={sizes.wide} class="shot" />
             <figcaption><Rich text={block.shot.caption} /></figcaption>
           </figure>
         );

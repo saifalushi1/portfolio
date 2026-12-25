@@ -2,7 +2,7 @@
 import { earlierProjects } from '../../../content/index.ts';
 ---
 
-<div class="earlier">
+<div class="earlier" id="earlier-projects">
   <h3>Earlier projects</h3>
   <ul>
     {
@@ -14,8 +14,8 @@ import { earlierProjects } from '../../../content/index.ts';
           </h4>
           <p>{summary}</p>
           <p class="technologies">{technologies.join(', ')}</p>
-          <a href={link.href} aria-label={link.label === 'Code' ? `Code of ${name}` : `${name} site`}>
-            {link.label}
+          <a href={link.href}>
+            {link.label}<span class="visually-hidden"> of {name}</span>
           </a>
         </li>
       ))
@@ -69,7 +69,7 @@ import { earlierProjects } from '../../../content/index.ts';
 
   @media (min-width: 64rem) {
     .earlier {
-      margin-top: 6.5rem;
+      margin-top: 5rem;
     }
 
     li {

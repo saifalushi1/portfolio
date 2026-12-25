@@ -1,0 +1,83 @@
+---
+import { profile } from '../../content/index.ts';
+
+interface Props {
+  label: string;
+  entries: { id: string; name: string }[];
+}
+
+const { label, entries } = Astro.props;
+---
+
+{/* On wide windows only: it stays beside the text and marks the part that is being read. */}
+<div class="side field-dark">
+  <div class="index">
+    <nav aria-label={label}>
+      <p>{label}</p>
+      <ul>
+        {entries.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="contact">
+      <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={profile.github} rel="me">GitHub</a></li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .side {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .side {
+      display: block;
+      grid-row: 3;
+      padding-bottom: 2.5rem;
+    }
+
+    .index {
+      position: sticky;
+      top: var(--header-height);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    nav {
+      scroll-target-group: auto;
+    }
+
+    p {
+      margin-bottom: 0.25rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav a {
+      display: block;
+      padding-block: 0.3rem;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav a:target-current {
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 1rem;
+    }
+  }
+</style>

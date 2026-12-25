@@ -1,5 +1,5 @@
 ---
-import { profile } from '../../content/index.ts';
+import { profile, projects } from '../../content/index.ts';
 import type { HomeProps } from '../../shared/contract.ts';
 import { homeStructuredData } from '../../shared/structured-data.ts';
 import ChessPanel from './ChessPanel.astro';
@@ -8,6 +8,7 @@ import Work from './home/Work.astro';
 import Experience from './home/Experience.astro';
 import About from './home/About.astro';
 import Layout from './Layout.astro';
+import SideIndex from './SideIndex.astro';
 
 type Props = HomeProps;
 
@@ -16,14 +17,18 @@ const { base } = Astro.props;
 
 <Layout
   base={base}
-  nameInHeader={false}
+  opensWithName
   title={`${profile.name}, ${profile.role} in ${profile.location}`}
   description={profile.description}
   structuredData={homeStructuredData(Astro.site!)}
 >
   <Identity />
   <Work base={base} />
-  <ChessPanel />
+  <SideIndex
+    label="Projects"
+    entries={[...projects.map(({ slug, name }) => ({ id: slug, name })), { id: 'earlier-projects', name: 'Earlier projects' }]}
+  />
   <Experience />
+  <ChessPanel />
   <About />
 </Layout>

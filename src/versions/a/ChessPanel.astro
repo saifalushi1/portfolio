@@ -3,14 +3,16 @@ import Still from '../../chess/Still.astro';
 import { sizes } from './sizes.ts';
 ---
 
-<section class="side-rest field-dark" aria-labelledby="chess-heading" data-chess>
+<section class="side field-dark" aria-labelledby="chess-heading" data-chess>
   <div class="panel">
     <div class="head">
       <h2 id="chess-heading">Chess against the computer</h2>
       <button type="button" data-chess-open hidden>Open larger</button>
     </div>
     <div class="place" data-chess-place>
-      <div data-chess-still><Still theme="dark" sizes={sizes.side} /></div>
+      <div data-chess-still>
+        <Still theme="dark" sizes={sizes.side} />
+      </div>
       <div data-chess-game></div>
     </div>
     <p data-chess-message hidden>The game could not start in this browser.</p>
@@ -34,7 +36,8 @@ import { sizes } from './sizes.ts';
     --chess-line: var(--line);
     --chess-accent: var(--accent);
     --chess-accent-text: var(--bg);
-    padding-block: 2.5rem 3rem;
+    padding-block: 3.5rem 3rem;
+    border-top: 1px solid var(--line);
   }
 
   /* Corners are square everywhere in this design. */
@@ -105,12 +108,12 @@ import { sizes } from './sizes.ts';
 
   @media (min-width: 64rem) {
     section {
+      grid-row: 2;
       padding-block: 0 2rem;
+      border: 0;
     }
 
     .panel {
-      position: sticky;
-      top: 1.5rem;
       max-width: none;
     }
   }

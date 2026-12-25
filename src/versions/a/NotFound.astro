@@ -66,6 +66,10 @@ const { base } = Astro.props;
   }
 
   @media (min-width: 64rem) {
+    .side {
+      padding-top: calc(var(--header-height) + 0.5rem);
+    }
+
     .wide {
       min-height: 100vh;
     }

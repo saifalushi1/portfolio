@@ -16,15 +16,17 @@
   --code: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
   --gutter: 1.25rem;
-  --header-height: 3.75rem;
+  --header-height: 2.9rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --stone: #18191b;
+    --rosewood: #3b1a20;
+    --rosewood-line: #69413f;
+    --stone: #131416;
     --stone-text: #e7e6e4;
     --stone-muted: #a5a3a2;
-    --stone-line: #393a3d;
+    --stone-line: #3b3c40;
     --stone-accent: #e4c48c;
   }
 }
@@ -77,12 +79,6 @@ html {
   scroll-padding-top: calc(var(--header-height) + 0.5rem);
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
-}
-
-@media (max-width: 63.99rem) {
-  html {
-    scroll-padding-top: 0;
-  }
 }
 
 body {
@@ -176,63 +172,55 @@ code {
   white-space: nowrap;
 }
 
-/* The board of two fields that every page starts with. */
-.frame,
-.frame > main {
-  display: contents;
+.row section {
+  scroll-margin-top: -2rem;
 }
 
+/* Many screenshots are as dark as the page in a dark colour scheme. */
+.shot {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+/* The board of two fields that every page starts with. */
 @media (min-width: 64rem) {
-  .frame {
+  main {
     display: grid;
     grid-template-columns: var(--side) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     background: linear-gradient(to right, var(--rosewood) var(--side), var(--stone) 0);
-  }
-
-  .side,
-  .side-rest {
-    grid-column: 1;
-    justify-self: end;
-    width: min(var(--side), 35rem);
-    padding-inline: var(--side-gutter);
   }
 
   .side {
     grid-row: 1;
-  }
-
-  .side-rest {
-    grid-row: 2;
+    grid-column: 1;
+    justify-self: end;
+    width: min(var(--side), 35rem);
   }
 
   .wide {
+    grid-row: 1 / span 3;
     grid-column: 2;
-    grid-row: 1 / span 2;
     padding-top: var(--header-height);
   }
 
-  /* The lower rows slide over the navigation, which belongs to the light field of the first one. */
   .row {
-    position: relative;
-    z-index: 3;
     grid-column: 1 / -1;
   }
 
+  /* A lower row brings its own space above the heading, which can lie under the header. */
   .row section {
-    scroll-margin-top: calc(-0.5rem - var(--header-height));
+    scroll-margin-top: calc(1.75rem - var(--header-height));
   }
 }
 
 .side,
-.side-rest,
 .wide {
   padding-inline: var(--gutter);
 }
 
 @media (min-width: 64rem) {
-  .side,
-  .side-rest {
+  .side {
     padding-inline: var(--side-gutter);
   }
 

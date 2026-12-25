@@ -68,6 +68,7 @@ export const employers: Employer[] = [
   {
     name: 'Uber',
     location: 'Chicago',
+    beforeSoftware: true,
     roles: [
       {
         title: 'SMB Consultant, Uber for Business',
@@ -83,6 +84,7 @@ export const employers: Employer[] = [
   {
     name: 'SwHaus',
     location: 'Chicago',
+    beforeSoftware: true,
     roles: [
       {
         title: 'Senior Account Executive',

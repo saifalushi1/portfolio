@@ -38,6 +38,9 @@ import ContactLinks from '../ContactLinks.astro';
 
   @media (min-width: 64rem) {
     section {
+      /* Over the name in the header, which comes into view when this has scrolled away. */
+      position: relative;
+      z-index: 3;
       padding-block: 2rem 1.25rem;
     }
 

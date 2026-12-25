@@ -10,30 +10,26 @@ import './styles/base.css';
 
 interface Props extends Omit<ComponentProps<typeof BaseHead>, 'themeColor'> {
   base: Base;
-  /** False on the home page, where the heading shows the name. */
-  nameInHeader?: boolean;
+  opensWithName?: boolean;
 }
 
-// <main> has no box to scroll to (`display: contents`), so each page puts id="content" on its first section.
-const { base, nameInHeader = true, ...head } = Astro.props;
+const { base, opensWithName = false, ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead {...head} themeColor={{ light: '#2b1417', dark: '#2b1417' }} />
+    <BaseHead {...head} themeColor={{ light: '#2b1417', dark: '#3b1a20' }} />
     {[grenze, franklin].map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
   </head>
   <body>
     <a class="skip" href="#content">Skip to the content</a>
-    <div class="frame">
-      <Header base={base} showName={nameInHeader} />
-      <main>
-        <slot />
-      </main>
-    </div>
+    <Header base={base} opensWithName={opensWithName} />
+    <main>
+      <slot />
+    </main>
   </body>
 </html>
 

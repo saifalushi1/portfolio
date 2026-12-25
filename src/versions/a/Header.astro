@@ -4,84 +4,169 @@ import type { Base } from '../../shared/routes.ts';
 
 interface Props {
   base: Base;
-  showName: boolean;
+  /** The home page opens with the name in large type. There, the one in the header comes into view as that scrolls away. */
+  opensWithName: boolean;
 }
 
-const { base, showName } = Astro.props;
+const { base, opensWithName } = Astro.props;
 ---
 
-<header>
-  <div class="bar">  {showName && <a class="name" href={base}>{profile.name}</a>}
-    <nav aria-label="Main">
-      <a href={`${base}#work`}>Work</a>
-      <a href={`${base}#experience`}>Experience</a>
-      <a href={`${base}#about`}>About</a>
-      <a href={`${base}#contact`}>Contact</a>
-    </nav>
+<header class:list={{ opensWithName }}>
+  <div class="person">
+    <div>
+      <a class="name" href={opensWithName ? '#content' : base}>{profile.name}</a>
+      <a class="resume" href={profile.resume} type="application/pdf">Résumé (PDF)</a>
+    </div>
   </div>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href={`${base}#work`}>Work</a></li>
+      <li><a href={`${base}#experience`}>Experience</a></li>
+      <li><a href={`${base}#about`}>About</a></li>
+      <li><a href={`${base}#contact`}>Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <style>
   header {
-    padding: 0.5rem var(--gutter) 0;
+    position: sticky;
+    z-index: 4;
+    /* On a phone the name scrolls away and the navigation stays. */
+    top: calc(-1 * var(--person-height));
     color: #f2e6d5;
     background: var(--rosewood);
     --accent: var(--boxwood);
+    --person-height: 3rem;
   }
 
-  .bar {
+  header.opensWithName {
+    top: 0;
+  }
+
+  .opensWithName .person {
+    display: none;
+  }
+
+  .person > div {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    column-gap: 2rem;
+    height: var(--person-height);
+    padding-inline: var(--gutter);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
   .name {
     padding-block: 0.6rem;
     font: 600 1.5rem / 1 var(--display);
-    text-decoration: none;
   }
 
-  nav {
-    display: flex;
-    gap: clamp(1.1rem, 4.4vw, 1.9rem);
+  .resume {
+    padding-block: 0.5rem;
+    color: var(--accent);
     font-size: 1rem;
-    font-weight: 550;
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    justify-content: space-between;
+    max-width: 24rem;
+    padding-inline: var(--gutter);
   }
 
   nav a {
-    padding-block: 0.7rem;
-    text-decoration: none;
+    display: block;
+    padding-block: 0.65rem;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.6;
   }
 
-  nav a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    header,
+    header.opensWithName {
+      top: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .person {
+      flex: 1;
+    }
+
+    .person > div {
+      justify-content: start;
+      gap: 1.75rem;
+    }
+
+    ul {
+      gap: 2rem;
+      max-width: none;
+    }
   }
 
+  /*
+    Two fields that stay at the top of the window, over the two fields of the page. They take no room themselves. On the home
+    page the introduction (z-index 3) lies between them, over the name.
+  */
   @media (min-width: 64rem) {
     header {
+      display: contents;
+    }
+
+    .person,
+    .opensWithName .person,
+    nav {
       position: sticky;
       z-index: 2;
       top: 0;
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      align-self: start;
+      display: block;
       height: var(--header-height);
-      padding-block: 0;
+      margin-bottom: calc(-1 * var(--header-height));
+    }
+
+    .person {
+      width: var(--side);
+      color: #f2e6d5;
+      background: var(--rosewood);
+      --accent: var(--boxwood);
+    }
+
+    .person:focus-within {
+      z-index: 4;
+    }
+
+    .person > div {
+      width: min(100%, 35rem);
+      height: 100%;
+      margin-left: auto;
+      padding-inline: var(--side-gutter);
+    }
+
+    nav {
+      z-index: 4;
+      margin-left: var(--side);
       color: var(--stone-text);
       background: var(--stone);
       --accent: var(--stone-accent);
     }
 
-    .bar {
-      max-width: 78rem;
+    ul {
+      align-items: center;
+      justify-content: end;
+      gap: 1.9rem;
+      max-width: calc(78rem + 2 * var(--gutter));
       height: 100%;
-    }
-
-    nav {
-      margin-left: auto;
     }
   }
 </style>

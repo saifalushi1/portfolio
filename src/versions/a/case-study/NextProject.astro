@@ -15,7 +15,7 @@ const { slug, name, summary, cover } = project;
 
 <div class="row">
   <section class="next field-dark" aria-labelledby="next-heading">
-    <div class="picture"><Shot name={`${slug}-${cover.view}`} alt="" sizes="(min-width: 40rem) 26rem, 100vw" /></div>
+    <div class="picture"><Shot name={`${slug}-${cover.view}`} alt="" class="shot" sizes="(min-width: 40rem) 26rem, 100vw" /></div>
     <div>
       <p class="label">Next project</p>
       <h2 id="next-heading"><a href={caseStudyPath(base, slug)}>{name}</a></h2>

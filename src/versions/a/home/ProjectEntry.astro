@@ -17,13 +17,14 @@ const picture = {
   alt: cover.alt,
   sizes: sizes.wide,
   priority: first,
+  class: 'shot',
   style: `view-transition-name: cover-${slug}`,
 };
 ---
 
-<article aria-labelledby={slug}>
+<article id={slug} aria-labelledby={`${slug}-name`}>
   <header>
-    <h3 id={slug}>{name}</h3>
+    <h3 id={`${slug}-name`}>{name}</h3>
     <p class="summary">{summary}</p>
   </header>
 
@@ -51,7 +52,9 @@ const picture = {
         {caseStudy && <a href={caseStudyPath(base, slug)}>{name} case study</a>}
         {
           source.access === 'public' ? (
-            <a href={source.href} aria-label={`Code of ${name} on GitHub`}>Code on GitHub</a>
+            <a href={source.href} >
+              Code on GitHub<span class="visually-hidden"> of {name}</span>
+            </a>
           ) : (
             <span>Private repository</span>
           )
@@ -63,11 +66,12 @@ const picture = {
 
 <style>
   article {
-    padding-top: 1.75rem;
+    margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
   }
 
   article + article {
-    margin-top: 3.5rem;
+    margin-top: 3.75rem;
   }
 
   h3 {
@@ -148,11 +152,11 @@ const picture = {
 
   @media (min-width: 64rem) {
     article {
-      padding-top: 0.25rem;
+      margin-top: 1.25rem;
     }
 
     article + article {
-      margin-top: 6.5rem;
+      margin-top: 5rem;
     }
   }
 </style>
