@@ -82,6 +82,8 @@ The chess is responsible for:
 
 So that the controls look at home in the page, the chess inherits the font and reads these custom properties, each with its own fallback: `--chess-text`, `--chess-muted`, `--chess-surface`, `--chess-line`, `--chess-accent`, `--chess-accent-text`.
 
+The game is kept in `sessionStorage` under `chess-game`, so it goes on after a visit to another page and ends with the tab. After a change to the scene, take the still pictures again.
+
 `/chess-workbench/` exists on the development server only. It mounts the chess alone, with buttons to change theme and size and to mount it again.
 
 ## Security policy
