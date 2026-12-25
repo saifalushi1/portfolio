@@ -1,0 +1,71 @@
+{
+  "load": {
+    "lcp": 340,
+    "cls": 0,
+    "longTasks": [
+      {
+        "start": 63.30000000074506,
+        "duration": 233
+      }
+    ],
+    "resources": [
+      {
+        "name": "display.woff",
+        "bytes": 37128
+      },
+      {
+        "name": "tokens.css",
+        "bytes": 3419
+      },
+      {
+        "name": "table.css",
+        "bytes": 10198
+      },
+      {
+        "name": "board.css",
+        "bytes": 5334
+      },
+      {
+        "name": "panels.css",
+        "bytes": 5149
+      },
+      {
+        "name": "app.js",
+        "bytes": 6652
+      },
+      {
+        "name": "line.js",
+        "bytes": 3300
+      },
+      {
+        "name": "board.js",
+        "bytes": 4939
+      },
+      {
+        "name": "preferences.js",
+        "bytes": 884
+      },
+      {
+        "name": "favicon.svg",
+        "bytes": 227
+      }
+    ]
+  },
+  "move": {
+    "longTasks": [
+      {
+        "start": 2787.5,
+        "duration": 80
+      }
+    ],
+    "frames": 419,
+    "p95FrameMs": 2.900000000000091,
+    "framesOver50ms": 1,
+    "chapter": "player",
+    "view": "commentary"
+  },
+  "nextProject": {
+    "chapter": "house-rules",
+    "view": "commentary"
+  }
+}

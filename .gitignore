@@ -20,3 +20,8 @@
 
 npm-debug.log*
 
+
+# Static portfolio output
+/dist
+/legacy-react/node_modules
+/.eslintcache

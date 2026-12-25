@@ -1,0 +1,9 @@
+{
+  "fallbackPendingInitially": 15,
+  "fallbackPendingAfterScroll": 0,
+  "width": 320,
+  "overflow": false,
+  "smallTargets": [],
+  "squareBoard": true,
+  "systemDark": "dark"
+}

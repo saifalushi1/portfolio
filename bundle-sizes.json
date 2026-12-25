@@ -1,0 +1,62 @@
+[
+  {
+    "file": "index.html",
+    "bytes": 4944,
+    "gzip": 1766
+  },
+  {
+    "file": "welcome.js",
+    "bytes": 851,
+    "gzip": 495
+  },
+  {
+    "file": "welcome.css",
+    "bytes": 5013,
+    "gzip": 1549
+  },
+  {
+    "file": "styles/tokens.css",
+    "bytes": 3419,
+    "gzip": 1458
+  },
+  {
+    "file": "ui/preferences.js",
+    "bytes": 884,
+    "gzip": 437
+  },
+  {
+    "file": "play/index.html",
+    "bytes": 37087,
+    "gzip": 7585
+  },
+  {
+    "file": "play/app.js",
+    "bytes": 6652,
+    "gzip": 2176
+  },
+  {
+    "file": "play/game/line.js",
+    "bytes": 3300,
+    "gzip": 1442
+  },
+  {
+    "file": "play/game/board.js",
+    "bytes": 4939,
+    "gzip": 1810
+  },
+  {
+    "file": "classic/index.html",
+    "bytes": 30380,
+    "gzip": 6484
+  },
+  {
+    "file": "classic/main.js",
+    "bytes": 2843,
+    "gzip": 1099
+  },
+  {
+    "file": "classic/styles.css",
+    "bytes": 22654,
+    "gzip": 5792
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "legalPliesVerified": 16,
+  "errors": [],
+  "initial": {
+    "chapter": "opening",
+    "pieces": 32
+  },
+  "boardClick": "player",
+  "flip": "true",
+  "fullTour": "contact",
+  "endDisabled": true,
+  "keyboardMove": "player",
+  "readAll": 9,
+  "axe": {
+    "light": [],
+    "dark": []
+  },
+  "viewport": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "boardWidth": 292
+    },
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "boardWidth": 347
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "boardWidth": 350
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "boardWidth": 374.59375
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "boardWidth": 388
+    },
+    {
+      "width": 1366,
+      "scrollWidth": 1366,
+      "overflow": false,
+      "boardWidth": 388
+    }
+  ],
+  "reducedMotion": {
+    "animations": 0,
+    "chapter": "toolkit"
+  },
+  "deepLink": "toolkit",
+  "noJS": 9
+}

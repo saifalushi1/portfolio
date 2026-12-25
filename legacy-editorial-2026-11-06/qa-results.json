@@ -1,0 +1,101 @@
+{
+  "errors": [],
+  "desktop": {
+    "overflow": false,
+    "projects": [
+      "House Rules ↗",
+      "Hollow Elm ↗",
+      "Cue Us In ↗",
+      "Mack ↗"
+    ],
+    "skills": 19
+  },
+  "theme": "dark",
+  "themePersisted": "dark",
+  "skillKeyboard": "",
+  "skillEscape": true,
+  "axeLight": {
+    "violations": [],
+    "passes": 24
+  },
+  "axeDark": {
+    "violations": [],
+    "passes": 24
+  },
+  "mobile": [
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "overflow": false
+    }
+  ],
+  "reducedMotion": {
+    "animations": 0,
+    "hiddenReveals": 0
+  },
+  "noJS": {
+    "projects": 4,
+    "skills": 19,
+    "contentVisible": true
+  },
+  "cpu6xLoad": {
+    "lcp": 548,
+    "cls": 0,
+    "longTasks": [],
+    "resources": [
+      {
+        "name": "display.woff",
+        "bytes": 37128
+      },
+      {
+        "name": "styles.css",
+        "bytes": 22322
+      },
+      {
+        "name": "main.js",
+        "bytes": 2843
+      },
+      {
+        "name": "profile.jpg",
+        "bytes": 83705
+      },
+      {
+        "name": "favicon.svg",
+        "bytes": 227
+      }
+    ],
+    "navigation": [
+      {
+        "domContentLoaded": 53.19999999552965,
+        "load": 545.0999999940395
+      }
+    ]
+  },
+  "cpu6xScroll": {
+    "frames": 1442,
+    "meanMs": 2.7753120665762694,
+    "p95Ms": 2.900000000000091,
+    "framesOver50ms": 0,
+    "longTasks": []
+  }
+}

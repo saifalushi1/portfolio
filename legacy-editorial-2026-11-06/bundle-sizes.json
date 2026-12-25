@@ -1,0 +1,37 @@
+[
+  {
+    "file": "index.html",
+    "bytes": 30228,
+    "gzip": 6439
+  },
+  {
+    "file": "styles.css",
+    "bytes": 22337,
+    "gzip": 5718
+  },
+  {
+    "file": "main.js",
+    "bytes": 2843,
+    "gzip": 1099
+  },
+  {
+    "file": "favicon.svg",
+    "bytes": 227,
+    "gzip": 194
+  },
+  {
+    "file": "profile.jpg",
+    "bytes": 83705,
+    "gzip": 75791
+  },
+  {
+    "file": "display.woff",
+    "bytes": 37128,
+    "gzip": 37137
+  },
+  {
+    "file": "resume.pdf",
+    "bytes": 83871,
+    "gzip": 81115
+  }
+]

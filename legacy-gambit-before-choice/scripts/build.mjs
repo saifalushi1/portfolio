@@ -1,0 +1,15 @@
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import { renderPage } from '../templates/layout.mjs';
+const data = JSON.parse(await readFile('content/resumeData.json','utf8'));
+const projects = JSON.parse(await readFile('content/projects.json','utf8'));
+await mkdir('dist',{recursive:true});
+for (const asset of ['display.woff','profile.jpg','resume.pdf']) await cp(`public/${asset}`,`dist/${asset}`);
+for (const directory of ['game','ui','styles']) await cp(`src/${directory}`,`dist/${directory}`,{recursive:true});
+await cp('src/app.js','dist/app.js');
+await writeFile('dist/index.html',renderPage(data,projects));
+await writeFile('dist/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#203e34"/><path d="M22 9l8 5c10 0 17 8 17 19v14H23c-1-11 13-15 11-21l-11 8-11-5 8-12zM20 49h29v6H20z" fill="#f5f2e9"/></svg>');
+const names=['index.html','app.js','game/line.js','game/board.js','ui/preferences.js','styles/tokens.css','styles/table.css','styles/board.css','styles/panels.css','favicon.svg','profile.jpg','display.woff'];
+const sizes=await Promise.all(names.map(async file=>{const body=await readFile(`dist/${file}`);return {file,bytes:body.length,gzip:gzipSync(body).length};}));
+await writeFile('bundle-sizes.json',JSON.stringify(sizes,null,2));
+console.table(sizes);

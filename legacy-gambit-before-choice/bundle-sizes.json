@@ -1,0 +1,62 @@
+[
+  {
+    "file": "index.html",
+    "bytes": 36987,
+    "gzip": 7561
+  },
+  {
+    "file": "app.js",
+    "bytes": 6652,
+    "gzip": 2176
+  },
+  {
+    "file": "game/line.js",
+    "bytes": 3300,
+    "gzip": 1442
+  },
+  {
+    "file": "game/board.js",
+    "bytes": 4939,
+    "gzip": 1810
+  },
+  {
+    "file": "ui/preferences.js",
+    "bytes": 884,
+    "gzip": 437
+  },
+  {
+    "file": "styles/tokens.css",
+    "bytes": 3419,
+    "gzip": 1458
+  },
+  {
+    "file": "styles/table.css",
+    "bytes": 10198,
+    "gzip": 2497
+  },
+  {
+    "file": "styles/board.css",
+    "bytes": 5334,
+    "gzip": 1777
+  },
+  {
+    "file": "styles/panels.css",
+    "bytes": 5149,
+    "gzip": 1552
+  },
+  {
+    "file": "favicon.svg",
+    "bytes": 227,
+    "gzip": 195
+  },
+  {
+    "file": "profile.jpg",
+    "bytes": 83705,
+    "gzip": 75791
+  },
+  {
+    "file": "display.woff",
+    "bytes": 37128,
+    "gzip": 37137
+  }
+]

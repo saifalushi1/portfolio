@@ -1,0 +1,42 @@
+[
+  {
+    "title": "House Rules",
+    "slug": "house-rules",
+    "piece": "rook",
+    "label": "The social opening",
+    "type": "Multiplayer · Game night",
+    "description": "Your table. Your rules. A browser game night with 14 presets, live rooms, private hands, and customizable house rules.",
+    "tags": ["TypeScript", "Node.js", "WebSockets", "Three.js"],
+    "repo": "https://github.com/saifalushi1/House-Rules"
+  },
+  {
+    "title": "Hollow Elm",
+    "slug": "hollow-elm",
+    "piece": "bishop",
+    "label": "Into the unknown",
+    "type": "Browser game · Horror investigation",
+    "description": "A first-person horror investigation: explore a connected house, follow evidence, solve puzzles, and stay out of Mother Marrow’s way.",
+    "tags": ["TypeScript", "Three.js", "Vite"],
+    "repo": "https://github.com/saifalushi1/Hollow-Elm"
+  },
+  {
+    "title": "Cue Us In",
+    "slug": "cue-us-in",
+    "piece": "knight",
+    "label": "Better with two",
+    "type": "Real-time media · Shared cinema",
+    "description": "A private cinema room for two. Share a screen or local movie, bring your webcams, and talk through the good parts with voice and live chat.",
+    "tags": ["React", "TypeScript", "WebRTC", "Socket.IO", "Express"],
+    "repo": "https://github.com/saifalushi1/Cue-us-in"
+  },
+  {
+    "title": "Mack",
+    "slug": "mack",
+    "piece": "pawn",
+    "label": "Keep the conversation moving",
+    "type": "Full-stack · Instant messaging",
+    "description": "A Slack-inspired messaging app built to explore TypeScript, live conversations with WebSockets, and better SQL queries. An ongoing experiment in keeping people connected.",
+    "tags": ["React", "TypeScript", "Socket.IO", "Express", "PostgreSQL"],
+    "repo": "https://github.com/saifalushi1/mack"
+  }
+]

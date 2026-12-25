@@ -1,0 +1,114 @@
+{
+  "main": {
+    "name": "Saif Alushi",
+    "occupation": "Software Engineer",
+    "image": "profilepic.jpg",
+    "bio": "Hello my name is Saif Alushi! I am a Jr. Software Engineer who loves headaches... I mean building cool software! My first introduction to programming was right before I began college. I got started by teaching myself C++ from a friends old college textbook and went on to build my first snake game. From there I went on to pursue my associates in computer science and work in sales/client-facing roles. I later put college on hold and started at Uber for business as a SMB consultant! During my time at Uber I realized I was looking forward to the end of the day so I could start building web apps more so than my actual work. So I quit my job and finished my studies at GA.",
+    "contactmessage": "Get in touch with me!",
+    "email": "alushisaif@gmail.com",
+    "phone": "",
+    "address": {
+      "street": "",
+      "city": "Chicago",
+      "state": "IL",
+      "zip": ""
+    },
+    "resumedownload": "resume.pdf",
+    "social": [
+      {
+        "name": "linkedin",
+        "url": "https://www.linkedin.com/in/saif-alushi/",
+        "className": "fa fa-linkedin"
+      },
+      {
+        "name": "github",
+        "url": "https://github.com/saifalushi1",
+        "className": "fa fa-github"
+      }
+    ]
+  },
+  "resume": {
+    "education": [
+      {
+        "school": "General Assembly",
+        "degree": "Software Engineering"
+      } 
+    ],
+    "work": [
+      {
+        "company": "Pampered Chef",
+        "title": "Jr. Software Engineer",
+        "years": "Jul 2022 - Present",
+        "description": "Developing and iterating on a suite of services within a microservices architecture. Practicing TDD, Agile, and learning clean structured system design (Domain-Driven-Design). Researched performance issues and implemented a solution to reduce API response times by over 53%. Implementing full-stack features and services in TypeScript using Node.js, Express, RxJS, React, Angular, MongoDB, and kafka. Created batch jobs for subscriptions that run on AWS using LAMBDA, and SQS. Working in a CI/CD pipeline using Jenkins and AWS for deployment."
+      },
+      {
+        "company": "Free Lance",
+        "title": "Computer Science Tutor",
+        "years": "Oct 2022 - Present",
+        "description": "Collaborated with college students to provide personalized, one-on-one tutoring in computer science, addressing project challenges, clarifying course concepts, and enhancing technical skills. Designed and conducted tailored tutoring sessions to meet individual learning needs, resulting in improved understanding and academic performance. Prepared students for technical interviews by delivering focused coaching, conducting mock interviews, and providing constructive feedback. Assisted students in successfully completing coding projects by offering debugging, optimization, and code review support. Utilized real-world examples and interactive teaching methods to promote practical application of computer science theories."
+      },
+      {
+        "company": "Uber",
+        "title": "SMB Consultant",
+        "years": "Aug 2021 - Jan 2022",
+        "description": "Negotiated sales deals between businesses and Uber, resulting in mutually beneficial agreements and cultivated relationships. Built and strengthened relationships with new and existing accounts to drive revenue growth. Identified client business needs by gaining understanding of goals, objectives and processes. Recorded and maintained sales prospect and sales data within salesforce. Stayed up-to-date on changing industry and product standards and trends relatedto accounts. Created solutions to problems through the U4B platform and allowed businesses to leverage Uber's core services."
+      },
+      {
+        "company": "Swhaus",
+        "title": "Sr. Account Executive",
+        "years": "Sep 2020 - Aug 2021",
+        "description": "Built and strengthened relationships with new and existing accounts to drive revenue growth. Helped implement go-to-market sales strategy using company data to accurately target our demographic. Created and managed digital marketing campaigns specifically to suit client needs. Created and assisted in content marketing strategies to help expand outreach. Client relationships that I have established but are not limited to: TVMG, Dress to Impress, Built by.AI, Sociafy, Financial Assest Protection, S2 CommerceView. Generated over $1M in revenue. Helped generate hundreds of inbound leads for our company through improved marketing campaigns and ads."
+      }
+      
+    ],
+    "skills": [
+      { "name": "TypeScript" },
+      { "name": "JavaScript" },
+      { "name": "Node.js" },
+      { "name": "Express" },
+      { "name": "React" },
+      { "name": "Angular" },
+      { "name": "RxJS" },
+      { "name": "Mocha" },
+      { "name": "Chai" },
+      { "name": "Sinon" },
+      { "name": "Jest" },
+      { "name": "MongoDB" },
+      { "name": "kafka" },
+      { "name": "Python" },
+      { "name": "AWS" },
+      { "name": "Django" },
+      { "name": "Java" },
+      { "name": "SQL" },
+      { "name": "Postgres" }
+    ]
+  },
+  "portfolio": {
+    "projects": [
+      {
+        "title": "Mack - Instant Messaging App",
+        "category": "",
+        "image": "mack.gif",
+        "url": "https://github.com/saifalushi1/mack"
+      },
+      {
+        "title": "Tider - Reddit Clone",
+        "category": "",
+        "image": "tider.gif",
+        "url": "https://github.com/saifalushi1/tider-frontend"
+      },
+      {
+      "title": "Grouper - Personal Calendar App",
+        "category": "",
+        "image": "grouper.gif",
+        "url": "https://github.com/saifalushi1/grouper"
+      },
+      {
+        "title": "Otaku-Emporium - Anime & Manga",
+        "category": "",
+        "image": "anime.gif",
+        "url": "https://otaku-emporium.netlify.app"
+      }
+    ]
+  }
+}
