@@ -31,6 +31,14 @@ export const cutToUs: CaseStudy = {
           ],
         },
         {
+          type: 'shot',
+          shot: {
+            view: 'review',
+            alt: 'A dialog for the sample film Nine Clocks with its poster, a synopsis and two short reviews. Sam gives it 9 out of 10 and Alex gives it 10.',
+            caption: 'One record holds the film, both ratings and both reviews. The film and the names are samples.',
+          },
+        },
+        {
           type: 'text',
           text: 'A test sends two edits of the same title at the same time and expects exactly one success and one conflict. Another deletes a title and then replays an old save against it.',
         },
@@ -94,6 +102,14 @@ export const cutToUs: CaseStudy = {
         {
           type: 'text',
           text: 'Taking a random 32-bit number modulo the number of titles favours the first few slightly. The wheel throws away numbers from the uneven end of the range and draws again, then works out the rotation that lands on the chosen title. The result is decided before the wheel moves.',
+        },
+        {
+          type: 'shot',
+          shot: {
+            view: 'wheel',
+            alt: 'A dialog with a wheel divided into eight film titles. The pointer has stopped at Merrow Ferry, which is shown below it as the pick for tonight.',
+            caption: 'The wheel, with sample titles.',
+          },
         },
       ],
     },

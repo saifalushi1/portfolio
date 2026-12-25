@@ -56,6 +56,14 @@ export const houseRules: CaseStudy = {
           type: 'text',
           text: 'Pool goes further. A shot is an angle, a power and a called pocket. The server runs the whole shot as a fixed-step simulation at 180 steps a second, keeps the ball positions about 30 times a second, and sends those frames to every browser to play back. Fouls and the next turn are settled when the balls have stopped, from the same simulation that everyone just watched.',
         },
+        {
+          type: 'shot',
+          shot: {
+            view: 'pool',
+            alt: 'A pool table seen from above with a dotted aiming line from the cue ball. The controls below it set the aim, the power and the called pocket.',
+            caption: '8-ball: the browser sends the shot, and the server plays it.',
+          },
+        },
       ],
     },
     {
@@ -76,6 +84,14 @@ export const houseRules: CaseStudy = {
             'Rewind is off in blackjack, because taking back a hit would reveal the next card in the shoe.',
             'Doubling the winnings is off in poker, because the pot would no longer equal what the players put in.',
           ],
+        },
+        {
+          type: 'shot',
+          shot: {
+            view: 'lobby',
+            alt: 'The lobby for the card game Tarneeb. Four players sit at a table in a forest clearing, with the list of games on the left and switches for the rules on the right.',
+            caption: 'The lobby. The host picks a game on the left and sets its rules on the right.',
+          },
         },
         {
           type: 'text',
@@ -121,6 +137,14 @@ for (const level of levels) {
         {
           type: 'text',
           text: 'Video calls reuse the connection code from Cue Us In, reduced to one microphone and one camera for each pair of players. The media goes directly between browsers, and the server only passes on the messages that set a connection up. It refuses to do so between people who have not joined the call, and it ends the call for everyone when night falls in Werewolf.',
+        },
+        {
+          type: 'shot',
+          shot: {
+            view: 'tabletop',
+            alt: 'Five players around a grid map in a stone dungeon, with controls for attacks, spells and dice below it and a panel for the call on the right.',
+            caption: 'The call panel stays beside every game. This one is a small dungeon adventure.',
+          },
         },
         {
           type: 'text',

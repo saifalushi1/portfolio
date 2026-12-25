@@ -55,7 +55,7 @@ export const projects: Project[] = [
     cover: {
       view: 'room',
       alt: 'The Cue Us In room: a film on the main screen, with both cameras and the chat beside it.',
-      caption: 'The room during a film.',
+      caption: 'The room during a film. The film and the two people are computer-drawn samples.',
     },
     source: { access: 'public', href: 'https://github.com/saifalushi1/Cue-us-in' },
     caseStudy: cueUsIn,
@@ -72,8 +72,8 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'Three.js', 'Vite'],
     cover: {
       view: 'main',
-      alt: 'A farmhouse beneath an elm at night.',
-      caption: 'The farmhouse at Hollow Elm.',
+      alt: 'A drawing of a farmhouse beneath an elm at night, with one lit window.',
+      caption: 'The farmhouse at Hollow Elm, as a drawing.',
     },
     source: { access: 'public', href: 'https://github.com/saifalushi1/Hollow-Elm' },
   },

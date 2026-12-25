@@ -75,6 +75,14 @@ await pc.getTransceivers()[index].sender.replaceTrack(track);`,
           text: 'A film from disk plays in a normal video element on the host’s side, and its picture and sound are captured from there. The guest watches a live stream, so play, pause and seeking stay with the host and there is nothing to keep in step.',
         },
         {
+          type: 'shot',
+          shot: {
+            view: 'fullscreen',
+            alt: 'A film of a lighthouse at dusk fills the screen, with the other person’s camera in a small window in the lower right corner.',
+            caption: 'The guest’s view in full screen. The film and the person are computer-drawn samples.',
+          },
+        },
+        {
           type: 'text',
           text: 'The chosen quality sets a ceiling: larger films are scaled down to it, and smaller ones are never scaled up. When bandwidth runs short, the stream gives up frame rate before sharpness.',
         },
@@ -87,6 +95,14 @@ await pc.getTransceivers()[index].sender.replaceTrack(track);`,
         {
           type: 'text',
           text: 'The invitation is 24 random bytes in the part of the link after the `#`, which browsers do not send with a page request. The right to be the host is a second key that never appears in the link, so a guest cannot take over the room. The server also decides who may share: a guest who claims to be sharing a film is ignored.',
+        },
+        {
+          type: 'shot',
+          shot: {
+            view: 'start',
+            alt: 'The start page of Cue Us In, with a field for a name and a button that creates a room.',
+            caption: 'The host types a name, creates a room and sends the link.',
+          },
         },
         {
           type: 'text',
