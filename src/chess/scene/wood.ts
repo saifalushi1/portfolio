@@ -1,4 +1,4 @@
-import { Color, FrontSide, MeshPhysicalMaterial, type MeshPhysicalMaterialParameters } from 'three';
+import { Color, FrontSide, MeshPhysicalMaterial, type MeshPhysicalMaterialParameters, ShaderChunk, Vector2 } from 'three';
 
 /** A species of timber, as the shader needs it. One unit is the width of a square. */
 export interface Timber {
@@ -82,17 +82,26 @@ interface ShaderPatch {
   openness: string;
 }
 
+/** Moves the grain of the shadow filter. A new place for every averaged picture makes the grain vanish. */
+export const shadowGrain = { value: new Vector2() };
+
+const shadowChunk = ShaderChunk.shadowmap_pars_fragment.replaceAll(
+  'interleavedGradientNoise( gl_FragCoord.xy )',
+  'interleavedGradientNoise( gl_FragCoord.xy + shadowGrain )',
+);
+
 /** A lacquered material whose colour and openness come from shader code. */
 export function lacquered(parameters: MeshPhysicalMaterialParameters, patch: ShaderPatch): MeshPhysicalMaterial {
   // The lamp must meet the front of a piece, or it would shine in under the foot.
   const material = new MeshPhysicalMaterial({ shadowSide: FrontSide, ...parameters });
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, patch.uniforms);
+    Object.assign(shader.uniforms, patch.uniforms, { shadowGrain });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${patch.vertexHead}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${patch.vertexBody}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${woodShader}\n${patch.fragmentHead}`)
+      .replace('#include <shadowmap_pars_fragment>', `uniform vec2 shadowGrain;\n${shadowChunk}`)
       .replace('#include <color_fragment>', patch.colour)
       .replace(
         '#include <aomap_fragment>',

@@ -27,6 +27,7 @@ import {
   WebGLRenderTarget,
 } from 'three';
 import type { ChessTheme } from '../contract.ts';
+import { shadowGrain } from './wood.ts';
 
 /** Pictures that are averaged once nothing moves, each with the lamp and the camera a little aside. */
 const SETTLED_SAMPLES = 40;
@@ -169,9 +170,9 @@ export class Stage {
 
     lamp.castShadow = true;
     lamp.shadow.mapSize.set(2048, 2048);
-    lamp.shadow.radius = 9;
-    lamp.shadow.bias = -0.0004;
-    lamp.shadow.normalBias = 0.03;
+    lamp.shadow.radius = 6;
+    lamp.shadow.bias = -0.001;
+    lamp.shadow.normalBias = 0.045;
     Object.assign(lamp.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 2, far: 26 });
     scene.add(lamp, lamp.target);
 
@@ -252,6 +253,7 @@ export class Stage {
       width,
       height,
     );
+    shadowGrain.value.set(index * 5.588, index * 3.271);
     this.renderer.setRenderTarget(this.sample);
     this.renderer.clear();
     this.renderer.render(this.scene, camera);

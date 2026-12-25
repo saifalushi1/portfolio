@@ -39,7 +39,8 @@ export const turnedPieces = {
     .line(0.252, 0.23)
     .bead(0.252, 0.262, 0.5)
     .line(0.236, 0.27)
-    .line(0, 0.27),
+    // Slightly domed: a flat top would mirror a whole lamp.
+    .curve(0.19, 0.296, 0.1, 0.312, 0, 0.312),
   b: foot(0.315)
     .curve(0.19, 0.17, 0.106, 0.31, 0.088, 0.625)
     .line(0.106, 0.64)

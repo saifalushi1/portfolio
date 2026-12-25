@@ -54,7 +54,7 @@ const woodFinish: Record<Color, MeshPhysicalMaterialParameters> = {
 export class ChessSet {
   private readonly shapes: Record<PieceSymbol, BufferGeometry>;
   private readonly felts = new Map<PieceSymbol, BufferGeometry>();
-  private readonly felt = new MeshStandardMaterial({ color: '#17402c', roughness: 1 });
+  private readonly felt = new MeshStandardMaterial({ color: '#2f7350', roughness: 1 });
   private readonly woods = {
     w: pieceWood(timbers.boxwood, woodFinish.w),
     b: pieceWood(timbers.ebony, woodFinish.b),
