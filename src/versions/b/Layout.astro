@@ -91,8 +91,13 @@ const { base, opensWithName = false, ...head } = Astro.props;
   }
 
   @media (max-width: 47.99rem) {
-    header {
-      padding-block: 0.4rem;
+    header a {
+      padding-block: 0;
+      line-height: var(--header);
+    }
+
+    .name {
+      margin-bottom: -0.9rem;
     }
 
     .opensWithName .name {
@@ -112,12 +117,19 @@ const { base, opensWithName = false, ...head } = Astro.props;
     }
   }
 
-  @media (min-width: 48rem) and (min-height: 30rem) {
+  @media (min-height: 30rem) {
     header {
       position: sticky;
       z-index: 2;
       top: 0;
       animation: edge linear both;
+    }
+
+    /* On a phone the name takes a line of its own, which scrolls away and leaves the links. */
+    @media (max-width: 47.99rem) {
+      header:not(.opensWithName) {
+        top: calc(0.9rem - var(--header));
+      }
     }
 
     .opensWithName .name {
