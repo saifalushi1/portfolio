@@ -6,12 +6,12 @@ import { solution } from './problem.ts';
 ---
 
 <section id="about" class="split" aria-labelledby="about-heading">
-  <div class="text">
+  <div class="heading">
     <h2 id="about-heading" class="display">About</h2>
-    {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+    <Shot name="saif-portrait" alt={`Portrait of ${profile.name}`} sizes="(min-width: 64rem) 20vw, 14rem" />
   </div>
-  <div class="squares">
-    <Shot name="saif-portrait" alt={`Portrait of ${profile.name}`} sizes="(min-width: 64rem) 32vw, (min-width: 44rem) 50vw, 100vw" />
+  <div class="columns">
+    <div>{profile.about.map((paragraph) => <p>{paragraph}</p>)}</div>
     <figure>
       <Board />
       <figcaption>
@@ -31,31 +31,34 @@ import { solution } from './problem.ts';
 
 <style>
   section {
+    row-gap: 1.75rem;
+    padding-block: var(--margin) var(--section);
     border-top: 1px solid var(--ink);
   }
 
-  .text {
-    padding-block: var(--section);
-  }
-
-  p {
-    max-width: 36em;
-    margin-top: 1rem;
-  }
-
-  .squares {
-    display: grid;
-    padding: 0;
-  }
-
-  .squares :global(img) {
-    width: 100%;
+  section :global(img) {
+    width: 14rem;
+    margin-top: 1.25rem;
     aspect-ratio: 1;
     object-fit: cover;
   }
 
+  .columns {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  figure {
+    max-width: 24rem;
+  }
+
   figcaption {
-    padding: 1rem var(--margin) 1.75rem;
+    margin-top: 0.75rem;
+    font-size: var(--size-small);
   }
 
   summary {
@@ -67,23 +70,17 @@ import { solution } from './problem.ts';
     text-underline-offset: 0.22em;
   }
 
-  details p {
-    margin-top: 0.25rem;
-  }
-
   @media (min-width: 44rem) {
-    .squares {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    figcaption {
-      padding-inline: 1.25rem;
+    .columns {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+      column-gap: var(--margin);
     }
   }
 
   @media (min-width: 64rem) {
-    .text {
-      padding-block: calc(var(--margin) - 0.35rem) var(--margin);
+    section :global(img) {
+      width: 62.5%;
+      margin-top: 1.75rem;
     }
   }
 </style>

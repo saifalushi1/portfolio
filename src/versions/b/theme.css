@@ -46,11 +46,12 @@
 
   --margin: clamp(1.25rem, 3.2vw, 4.5rem);
   --section: clamp(2.75rem, 5vw, 6rem);
-  --header: 3.75rem;
+  --header: 3.25rem;
 
-  --size-small: clamp(0.9375rem, 0.82rem + 0.2vw, 1.0625rem);
-  --size-text: clamp(1.0625rem, 0.9rem + 0.25vw, 1.25rem);
-  --size-lead: clamp(1.1875rem, 0.95rem + 0.37vw, 1.4375rem);
+  --size-small: clamp(0.9375rem, 0.75rem + 0.27vw, 1.1875rem);
+  --size-text: clamp(1.0625rem, 0.8rem + 0.36vw, 1.375rem);
+  --size-lead: clamp(1.1875rem, 0.85rem + 0.48vw, 1.625rem);
+  --size-name: clamp(1.3125rem, 0.75rem + 0.66vw, 1.875rem);
   --size-title: clamp(1.625rem, 1.15rem + 1.35vw, 2.875rem);
   --size-display: clamp(1.6875rem, 0.75rem + 2.4vw, 3.875rem);
 }
@@ -198,6 +199,11 @@ code {
   text-wrap: pretty;
 }
 
+/* The heading stays in view while the longer column beside it scrolls. */
+.heading {
+  margin-top: -0.35rem;
+}
+
 .aside {
   color: var(--muted);
   font-weight: 400;
@@ -206,7 +212,7 @@ code {
 .links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.75rem;
+  column-gap: clamp(1.25rem, 2vw, 1.75rem);
 }
 
 /* Tall enough to be tapped without a visible box. */
@@ -227,9 +233,21 @@ code {
   .split {
     grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
   }
+
+  .heading {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
+  }
 }
 
-@media (min-width: 48rem) and (min-height: 30rem) {
+@media (min-width: 48rem) {
+  :root {
+    --header: 3.75rem;
+  }
+}
+
+@media (min-height: 30rem) {
   html {
     scroll-padding-top: var(--header);
   }
