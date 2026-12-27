@@ -38,7 +38,7 @@ Screenshots are in `public/shots/`, and the résumé is `public/resume.pdf`.
 ## Before you publish
 
 - **Push House Rules, Cue Us In and Hollow Elm first.** The pages describe the versions on this computer and link to GitHub. On 24 December 2026, GitHub had House Rules without its calls, Cue Us In without the recovery after a dropped connection, and the old Hollow Elm.
-- **Look at the résumé.** `public/resume.pdf` shows your phone number, and everything in `public/` can be found by anyone. Replace it with an export without the number if you do not want that.
+- **Keep the phone number out of the résumé.** It was removed from `public/resume.pdf`, because everything in `public/` can be found by anyone. A fresh export from Google Docs brings it back, so take it out there before you replace the file.
 
 ## Publish
 
